@@ -340,6 +340,94 @@
   to { opacity: 1; translate: 0 0; }
 }
 
+@media (min-width: 1440px) {
+  .consultation-page {
+    --consultation-unit: clamp(1px, min(0.0694444444vw, 0.125svh), 1.7777777778px);
+  }
+
+  .consultation-page__layout {
+    width: min(2560px, 100%);
+    min-height: max(calc(800 * var(--consultation-unit)), 100svh);
+    padding: calc(32 * var(--consultation-unit)) calc(32 * var(--consultation-unit)) calc(56 * var(--consultation-unit));
+    column-gap: calc(68 * var(--consultation-unit));
+  }
+
+  .consultation-page .consultation-button {
+    height: calc(48 * var(--consultation-unit));
+    padding-inline: calc(24 * var(--consultation-unit));
+    font-size: calc(16 * var(--consultation-unit));
+  }
+
+  .consultation-page__back {
+    top: calc(32 * var(--consultation-unit));
+    left: calc(32 * var(--consultation-unit));
+  }
+
+  .consultation-page__title,
+  .consultation-page__price {
+    font-size: calc(108 * var(--consultation-unit));
+  }
+
+  .consultation-page__price {
+    margin-top: calc(48 * var(--consultation-unit));
+  }
+
+  .consultation-page .consultation-portrait {
+    width: calc(180 * var(--consultation-unit));
+    height: calc(180 * var(--consultation-unit));
+    border-radius: calc(56 * var(--consultation-unit));
+  }
+
+  .consultation-page__intro {
+    margin-block: calc(24 * var(--consultation-unit));
+    font-size: calc(20 * var(--consultation-unit));
+    line-height: 1;
+  }
+
+  .consultation-benefits {
+    gap: calc(16 * var(--consultation-unit));
+  }
+
+  .consultation-benefits__item {
+    min-height: calc(76 * var(--consultation-unit));
+    grid-template-columns: calc(101 * var(--consultation-unit)) minmax(0, 1fr);
+    gap: calc(23 * var(--consultation-unit));
+  }
+
+  .consultation-benefits__number {
+    height: calc(76 * var(--consultation-unit));
+    font-size: calc(24 * var(--consultation-unit));
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .consultation-benefits__number img {
+    width: calc(50.4388 * var(--consultation-unit));
+    height: calc(104.301 * var(--consultation-unit));
+  }
+
+  .consultation-benefits__text {
+    max-width: calc(303 * var(--consultation-unit));
+    font-size: calc(16 * var(--consultation-unit));
+    line-height: 1.25;
+    translate: 0 calc(-8 * var(--consultation-unit));
+  }
+
+  .consultation-benefits__item:first-child .consultation-benefits__text {
+    max-width: calc(327 * var(--consultation-unit));
+  }
+
+  .consultation-benefits__item:nth-child(2) .consultation-benefits__text {
+    max-width: calc(293 * var(--consultation-unit));
+  }
+
+  .consultation-page .consultation-page__contact {
+    height: calc(80 * var(--consultation-unit));
+    margin-top: calc(32 * var(--consultation-unit));
+    font-size: calc(18 * var(--consultation-unit));
+  }
+}
+
 @media (max-width: 1199px) {
   .consultation-page__layout {
     display: flex;
