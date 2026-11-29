@@ -4,37 +4,15 @@
   const cortisolTeaser = document.querySelector('.consultations-teaser__inner[data-cortisol]');
   const cortisolToggle = cortisolTeaser?.querySelector('.cortisol-toggle');
   if (cortisolToggle) {
-    const section = cortisolTeaser.closest('.consultations-teaser');
-    const description = cortisolTeaser.querySelector('.consultations-teaser__description');
     const photo = cortisolTeaser.querySelector('.consultations-teaser__photo');
-    const highDescription = description.textContent;
-    const lowDescription = 'помогаю молодым и средним дизайнерам работать по кайфу, делать по красоте \nи быть счастливыми';
-    const mobileViewport = window.matchMedia('(max-width: 767px)');
-    const updateBackground = () => {
-      let isNearBlock = false;
-      if (cortisolToggle.getAttribute('aria-checked') === 'true') {
-        const bounds = section.getBoundingClientRect();
-        // The section includes the spacing before the footer; exclude it from the block.
-        const sectionGap = Number.parseFloat(getComputedStyle(section).getPropertyValue('--section-gap'));
-        const screenCenter = window.innerHeight / 2;
-        const backgroundMargin = mobileViewport.matches ? 100 : 200;
-        isNearBlock = screenCenter > bounds.top - backgroundMargin && screenCenter < bounds.bottom - sectionGap + backgroundMargin;
-      }
-      section.classList.toggle('is-background-visible', isNearBlock);
-    };
-    window.addEventListener('scroll', updateBackground, { passive: true });
-    window.addEventListener('resize', updateBackground);
     cortisolToggle.hidden = false;
     cortisolToggle.addEventListener('click', () => {
       const isLow = cortisolToggle.getAttribute('aria-checked') !== 'true';
       cortisolToggle.setAttribute('aria-checked', String(isLow));
       cortisolTeaser.dataset.cortisol = isLow ? 'low' : 'high';
-      section.classList.toggle('is-low', isLow);
-      description.textContent = isLow ? lowDescription : highDescription;
       photo.setAttribute('aria-label', isLow
         ? 'Рафаэль Алиев в солнечных очках и гавайской рубашке с коктейлем'
         : 'Рафаэль Алиев в костюме с кружкой кофе');
-      updateBackground();
     });
   }
 
@@ -70,23 +48,18 @@
   const hero = document.querySelector('.home--rebuild .hero--figma');
   if (hero) {
     const about = document.querySelector('#about.about-intro');
-    const workCollage = document.querySelector('#work-collage');
     const heroActions = document.querySelector('.site-chrome .hero__actions');
     const portfolioFooter = document.querySelector('#contacts.portfolio-footer');
     const updateHeroChrome = () => {
       const heroBottom = hero.getBoundingClientRect().bottom;
       const headerTop = heroActions.getBoundingClientRect().top + window.scrollY;
       const aboutRect = about?.getBoundingClientRect();
-      const collageRect = workCollage?.getBoundingClientRect();
-      const navTop = window.innerHeight - 48;
       const footerRect = portfolioFooter?.getBoundingClientRect();
       if (portfolioFooter && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
         portfolioFooter.classList.add('is-filled');
       }
       document.body.classList.toggle('about-intro-visible', heroBottom <= 32);
       document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= headerTop && aboutRect.bottom > headerTop);
-      document.body.classList.toggle('collage-behind-header', !!collageRect && collageRect.top < headerTop + 16 && collageRect.bottom > headerTop);
-      document.body.classList.toggle('collage-behind-nav', !!collageRect && collageRect.top < navTop + 16 && collageRect.bottom > navTop);
       document.body.classList.toggle('hero-controls-on-white', heroBottom <= headerTop);
       document.body.classList.toggle('hero-menu-on-white', heroBottom <= 68);
       document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= headerTop && footerRect.bottom > headerTop);
@@ -163,43 +136,6 @@
       window.addEventListener('pagehide', () => window.clearInterval(slideshowTimer));
       window.addEventListener('pageshow', updateSlideshow);
     }
-  }
-
-  const mentionsSection = document.querySelector('.home--rebuild .mentions--redesign');
-  if (mentionsSection) {
-    const media = Array.from(mentionsSection.querySelectorAll('.mentions-reel__media'));
-    const currentLabel = mentionsSection.querySelector('.mentions-reel__current');
-    const mobileLayout = window.matchMedia('(max-width: 1199px)');
-    mentionsSection.style.setProperty('--mentions-slides', String(media.length));
-    let activeIndex = -1;
-    let scrollFrame = 0;
-
-    const updateMentions = () => {
-      scrollFrame = 0;
-      if (mobileLayout.matches || !media.length) return;
-
-      const sectionTop = mentionsSection.getBoundingClientRect().top;
-      const scrollDistance = Math.max(1, mentionsSection.offsetHeight - window.innerHeight);
-      const stageLength = scrollDistance / media.length;
-      const nextIndex = Math.min(media.length - 1, Math.max(0, Math.floor(-sectionTop / stageLength)));
-      if (nextIndex === activeIndex) return;
-
-      activeIndex = nextIndex;
-      media.forEach((item, index) => item.classList.toggle('is-active', index === activeIndex));
-      currentLabel.textContent = media[activeIndex].closest('[data-mentions-project]').dataset.mentionsProject;
-    };
-
-    const queueMentionsUpdate = () => {
-      if (scrollFrame) return;
-      scrollFrame = window.requestAnimationFrame(updateMentions);
-    };
-
-    window.addEventListener('scroll', queueMentionsUpdate, { passive: true });
-    window.addEventListener('resize', () => {
-      activeIndex = -1;
-      queueMentionsUpdate();
-    });
-    updateMentions();
   }
 
   const conceptVideos = Array.from(document.querySelectorAll('.concepts-grid__video-frame'));
@@ -699,18 +635,12 @@
     const motionSelectors = [
       '.about-intro__copy',
       '.about-intro__logos',
-      '.mentions-reel__heading',
       '.concepts-grid__card',
       '.portfolio-footer__art',
       '.portfolio-footer__contacts',
       '.portfolio-footer__note'
     ];
-    const mobileMentions = window.matchMedia('(max-width: 1199px)');
-    motionSelectors.push(mobileMentions.matches ? '.mentions-reel__group' : '.mentions-reel__gallery');
     document.querySelectorAll(motionSelectors.join(', ')).forEach((node) => node.classList.add('motion-reveal'));
-    mobileMentions.addEventListener('change', () => {
-      document.querySelectorAll('.motion-reveal').forEach((node) => node.classList.add('is-visible'));
-    }, { once: true });
   }
 
   const revealItems = Array.from(document.querySelectorAll('.reveal, .motion-reveal'));

@@ -1,4 +1,4 @@
-/* Consultations: Figma 7589:56528 / 7589:57265 (teaser states), 6104:27781 (page). */
+/* Consultations: Figma 7863:20661 / 7863:20688 (teaser states), 6104:27781 (page). */
 @font-face {
   font-family: "Inter Tight Cortisol";
   src: url("../assets/fonts/InterTight-ExtraBold-Cortisol.woff2") format("woff2");
@@ -42,41 +42,20 @@
   z-index: 90;
   isolation: isolate;
   margin-top: 0 !important;
-  padding: 64px 32px calc(var(--section-gap) + 64px);
+  padding: 112px 32px 59px;
   scroll-margin-top: clamp(0px, calc(100svh - 800px), 160px);
   color: #070707;
   font-family: "Inter Tight", Arial, sans-serif;
   font-weight: 500;
 }
 
-.consultations-teaser::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background:
-    linear-gradient(180deg, transparent, rgb(255 255 255 / 20%) 80.826%),
-    url("../assets/images/consultations/beach-background.webp") center / cover no-repeat;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-  content: "";
-}
-
-.consultations-teaser.is-background-visible::before {
-  opacity: 1;
-}
-
-.consultations-teaser.is-low .cortisol-toggle__track {
-  background: transparent;
-}
-
 .consultations-teaser__inner {
   display: flex;
-  width: min(680px, 100%);
+  width: min(369px, 100%);
   margin: 0 auto;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
 }
 
 .consultations-teaser:target .consultations-teaser__inner {
@@ -116,7 +95,7 @@
   border: 0;
   background: transparent;
   color: #000;
-  font: 500 24px/32px "Inter Tight", Arial, sans-serif;
+  font: 600 20px/24px "Inter Tight", Arial, sans-serif;
   cursor: pointer;
 }
 
@@ -152,27 +131,28 @@
 }
 
 .cortisol-toggle[aria-checked="true"] .cortisol-toggle__track {
-  height: 22px;
   border-width: 1px;
 }
 
 .cortisol-toggle[aria-checked="true"] .cortisol-toggle__thumb {
-  transform: translateX(16px);
+  transform: translateX(17px);
 }
 
-.consultations-teaser__content {
+.consultations-teaser__intro {
   display: flex;
   width: 100%;
   flex-direction: column;
   align-items: center;
   gap: 24px;
+  margin-bottom: 32px;
 }
 
 .consultations-teaser__photo {
   position: relative;
   flex-shrink: 0;
-  width: min(286px, 100%);
-  aspect-ratio: 286 / 368;
+  width: 100%;
+  aspect-ratio: 369 / 476;
+  margin-top: 16px;
 }
 
 .consultations-teaser__photo img {
@@ -194,31 +174,29 @@
 }
 
 .consultations-teaser__description {
-  width: min(528px, 100%);
-  min-height: 40px;
+  width: min(340px, 100%);
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  line-height: 20px;
+  line-height: 24px;
   text-align: center;
-  white-space: pre-wrap;
-}
-
-[data-cortisol="low"] .consultations-teaser__description {
-  width: min(398px, 100%);
-  white-space: normal;
 }
 
 .consultations-teaser__more {
-  --consultation-button-fill: transparent;
-  margin-top: 8px;
+  min-height: 40px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 100px;
+  background: #070707;
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
+  line-height: 20px;
 }
 
-[data-cortisol="low"] .consultations-teaser__more {
-  --consultation-button-fill: #fff;
-  border: 0;
+.consultations-teaser__more:is(:hover, :focus-visible) {
+  background: #262626;
+  color: #fff;
 }
 
 .consultation-page {
@@ -464,12 +442,20 @@
 
 @media (max-width: 767px) {
   .home.home--rebuild main > section.consultations-teaser {
-    padding-right: 16px;
-    padding-left: 16px;
+    padding: 48px 12px;
   }
 
   .consultations-teaser__inner {
-    max-width: 560px;
+    gap: 24px;
+  }
+
+  .consultations-teaser__photo {
+    width: min(369px, 100%);
+    aspect-ratio: 369 / 393;
+  }
+
+  .consultations-teaser__photo img {
+    object-fit: contain;
   }
 
   .consultations-teaser__heading {
@@ -515,7 +501,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .consultations-teaser::before,
   .cortisol-toggle__thumb,
   .consultations-teaser__photo img {
     transition: none;
