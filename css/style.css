@@ -1969,19 +1969,6 @@ main {
   overflow: hidden;
 }
 
-.home .projects--figma .project-card__cover {
-  transition: transform 0.45s ease;
-  transform-origin: center;
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .home .projects--figma .project-card__media-link:hover .project-card__cover,
-  .home .projects--figma .project-card__media-link:focus-visible .project-card__cover {
-    transform: scale(1.04);
-  }
-}
-
 .home .projects--figma .project-item + .project-item {
   margin-top: 120px;
 }
@@ -5286,7 +5273,7 @@ main {
 }
 
 .home--rebuild .site-chrome .hero__actions {
-  position: fixed;
+  position: absolute;
   top: 32px;
   right: 32px;
   z-index: 50;
@@ -6009,12 +5996,10 @@ main {
   line-height: 20px;
 }
 
-.footer-in-view .case-chrome .hero__button,
 .footer-in-view .site-chrome .hero__menu-toggle {
   background: #fff;
 }
 
-.footer-in-view.footer-is-filled .case-chrome .hero__button,
 .footer-in-view.footer-is-filled .site-chrome .hero__menu-toggle {
   background: transparent;
 }
@@ -6278,19 +6263,6 @@ main {
   translate: 0 0;
 }
 
-/* Project crops retain their original framing while zooming on hover. */
-.home--rebuild .project-showcase__image {
-  scale: 1;
-  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .home--rebuild .project-showcase__media:not(.project-showcase__media--sber):hover .project-showcase__image,
-  .home--rebuild .project-showcase__media:not(.project-showcase__media--sber):focus-visible .project-showcase__image {
-    scale: 1.045;
-  }
-}
-
 /* Draw underlines from left to right on text links and button labels. */
 .home--rebuild .animated-underline {
   position: relative;
@@ -6354,7 +6326,6 @@ main {
     transform: var(--reveal-base-transform, none);
   }
 
-  .home--rebuild .project-showcase__image,
   .home--rebuild .animated-underline::after,
   .home--rebuild .site-chrome .hero__side-nav a,
   .home--rebuild .project-showcase__title a {
@@ -6363,6 +6334,11 @@ main {
 }
 
 /* Portfolio hero — Figma 7589:61135; preview set 7589:62400. */
+.home--hero-2026 {
+  --hero-header-top: 32px;
+  --hero-header-inset: 32px;
+}
+
 .home--hero-2026 .hero--figma {
   min-height: 640px;
   height: max(640px, 100svh);
@@ -6371,8 +6347,8 @@ main {
 
 .home--hero-2026 .hero--figma .hero__profile-name {
   position: absolute;
-  top: 32px;
-  left: 32px;
+  top: var(--hero-header-top);
+  left: var(--hero-header-inset);
   z-index: 3;
   width: 183px;
   margin: 0;
@@ -6447,7 +6423,8 @@ main {
 }
 
 .home--hero-2026 .site-chrome .hero__actions {
-  right: calc(50% + 32px);
+  top: var(--hero-header-top);
+  right: calc(50% + var(--hero-header-inset));
   gap: 24px;
 }
 
@@ -6499,10 +6476,15 @@ main {
 }
 
 @media (max-width: 767px) {
+  .home--hero-2026 {
+    --hero-header-top: 24px;
+    --hero-header-inset: 16px;
+  }
+
   .home--hero-2026 .hero--figma {
     min-height: 0;
     height: auto;
-    padding: 0 16px 16px;
+    padding: 0 var(--hero-header-inset) 16px;
   }
 
   .home--hero-2026 .hero--figma .hero__canvas {
@@ -6511,7 +6493,6 @@ main {
   }
 
   .home--hero-2026 .hero--figma .hero__profile-name {
-    top: 24px;
     left: 0;
     width: 180px;
     font-size: 13px;
@@ -6543,8 +6524,7 @@ main {
   }
 
   .home--hero-2026 .site-chrome .hero__actions {
-    top: 24px;
-    right: 16px;
+    right: var(--hero-header-inset);
     gap: 16px;
   }
 
@@ -6590,10 +6570,6 @@ main {
   }
 }
 
-.home--hero-2026:is(.about-block-in-view, .collage-behind-header) .site-chrome .hero__actions {
-  right: 32px;
-}
-
 .collage-behind-header .site-chrome .hero__mini-signature {
   background: #fff;
   border-radius: 4px;
@@ -6605,14 +6581,6 @@ main {
   z-index: auto;
 }
 
-.home--hero-2026.collage-behind-header .site-chrome:not(.is-menu-open) .hero__actions {
-  mix-blend-mode: difference;
-}
-
-.home--hero-2026.collage-behind-header .site-chrome:not(.is-menu-open) .hero__button {
-  color: #fff;
-}
-
 @media (min-width: 768px) {
   .home--hero-2026.collage-behind-nav .site-chrome .hero__side-nav {
     mix-blend-mode: difference;
@@ -6620,18 +6588,5 @@ main {
 
   .home--hero-2026.collage-behind-nav .site-chrome .hero__side-nav a {
     color: #fff;
-  }
-}
-
-@media (min-width: 900px) {
-  .home--hero-2026.projects-behind-header .site-chrome .hero__actions {
-    right: auto;
-    left: clamp(96px, 12vw, 172px);
-  }
-}
-
-@media (max-width: 767px) {
-  .home--hero-2026:is(.about-block-in-view, .collage-behind-header) .site-chrome .hero__actions {
-    right: 16px;
   }
 }

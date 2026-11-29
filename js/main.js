@@ -71,28 +71,25 @@
   if (hero) {
     const about = document.querySelector('#about.about-intro');
     const workCollage = document.querySelector('#work-collage');
-    const projects = document.querySelector('#projects.projects--redesign');
     const heroActions = document.querySelector('.site-chrome .hero__actions');
     const portfolioFooter = document.querySelector('#contacts.portfolio-footer');
     const updateHeroChrome = () => {
       const heroBottom = hero.getBoundingClientRect().bottom;
-      const actionsTop = heroActions.getBoundingClientRect().top;
+      const headerTop = heroActions.getBoundingClientRect().top + window.scrollY;
       const aboutRect = about?.getBoundingClientRect();
       const collageRect = workCollage?.getBoundingClientRect();
-      const projectsRect = projects?.getBoundingClientRect();
       const navTop = window.innerHeight - 48;
       const footerRect = portfolioFooter?.getBoundingClientRect();
       if (portfolioFooter && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
         portfolioFooter.classList.add('is-filled');
       }
       document.body.classList.toggle('about-intro-visible', heroBottom <= 32);
-      document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= actionsTop && aboutRect.bottom > actionsTop);
-      document.body.classList.toggle('collage-behind-header', !!collageRect && collageRect.top < actionsTop + 16 && collageRect.bottom > actionsTop);
+      document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= headerTop && aboutRect.bottom > headerTop);
+      document.body.classList.toggle('collage-behind-header', !!collageRect && collageRect.top < headerTop + 16 && collageRect.bottom > headerTop);
       document.body.classList.toggle('collage-behind-nav', !!collageRect && collageRect.top < navTop + 16 && collageRect.bottom > navTop);
-      document.body.classList.toggle('projects-behind-header', !!projectsRect && projectsRect.top <= actionsTop && projectsRect.bottom > actionsTop);
-      document.body.classList.toggle('hero-controls-on-white', heroBottom <= actionsTop);
+      document.body.classList.toggle('hero-controls-on-white', heroBottom <= headerTop);
       document.body.classList.toggle('hero-menu-on-white', heroBottom <= 68);
-      document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= actionsTop && footerRect.bottom > actionsTop);
+      document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= headerTop && footerRect.bottom > headerTop);
       document.body.classList.toggle('footer-is-filled', !!portfolioFooter?.classList.contains('is-filled'));
     };
     updateHeroChrome();
