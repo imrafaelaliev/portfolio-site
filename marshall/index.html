@@ -10,10 +10,10 @@
       name="description"
       content="Кейс MARSHALL: объединение трех продуктов в единый e-commerce сервис, UX-пересборка и результаты запуска."
     />
-    <link rel="preload" as="image" href="../assets/images/home/projects-marshall-figma-2040x1200.png?v=20260412-projects-421-792-2" />
-    <link rel="stylesheet" href="../css/style.css?v=20260928-spacing-header-1" />
+    <link rel="preload" as="image" href="../assets/images/marshall/hero-preview-figma-v2.png" />
+    <link rel="stylesheet" href="../css/style.css?v=20261129-portfolio" />
     <link rel="stylesheet" href="../css/marshall.css?v=20260415-marshall-mobile-hypotheses-242-1530-1" />
-    <link rel="stylesheet" href="../css/case-redesign.css?v=20261015-case-spacing-1" />
+    <link rel="stylesheet" href="../css/case-redesign.css?v=20261129-marshall-2" />
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
@@ -30,7 +30,7 @@
   <body class="marshall-page marshall-page--marshall">
     <noscript><div><img src="https://mc.yandex.ru/watch/109543635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <div class="site-chrome case-chrome">
-      <a class="case-chrome__back" data-back-to-home href="../" aria-label="На главную"><img src="../assets/icons/case-logo.svg" alt="" aria-hidden="true" /></a>
+      <a class="case-chrome__back" data-back-to-home href="../index.html" aria-label="Алиев Рафаэль, продуктовый дизайнер. На главную">Алиев Рафаэль,<br />продуктовый дизайнер</a>
       <div class="hero__menu-backdrop" aria-hidden="true"></div>
       <div class="hero__menu-panel" aria-hidden="true"></div>
       <button class="hero__menu-toggle" type="button" aria-label="Открыть меню" aria-controls="case-navigation" aria-expanded="false">
@@ -38,16 +38,9 @@
         <img class="hero__close-icon" src="../assets/images/home/hero-redesign/menu-close.svg" alt="" aria-hidden="true" />
       </button>
       <div class="hero__actions">
-        <a class="hero__button" href="https://disk.yandex.ru/d/BzEm_BL0T9i5PQ" target="_blank" rel="noopener noreferrer">CV</a>
         <a class="hero__button" href="https://t.me/imrafaelaliev" target="_blank" rel="noopener noreferrer">Написать</a>
+        <a class="hero__button" href="https://disk.yandex.ru/d/BzEm_BL0T9i5PQ" target="_blank" rel="noopener noreferrer">CV</a>
       </div>
-      <p class="hero__availability">
-        <picture class="hero__availability-dot" aria-hidden="true">
-          <source media="(max-width: 1199px)" srcset="../assets/images/home/hero-redesign/status-dot-mobile.svg" />
-          <img src="../assets/images/home/hero-redesign/status-dot-desktop.svg" alt="" />
-        </picture>
-        Открыт к сотрудничеству
-      </p>
       <nav class="hero__side-nav" id="case-navigation" aria-label="Навигация по сайту">
         <a href="../#about">Обо мне</a>
         <a href="../#projects">Проекты</a>
@@ -57,34 +50,25 @@
     </div>
     <main class="marshall-page__main">
       <article class="marshall-page__content">
-        <aside class="marshall-page__intro" aria-label="Информация о кейсе">
+        <header class="marshall-page__intro">
           <div class="marshall-page__intro-copy">
-            <h1 class="marshall-page__title">Веб-сервис MARSHALL Autoparts</h1>
+            <h1 class="marshall-page__title" data-case-heading-static>MARSHALL Autoparts</h1>
             <p class="marshall-page__subtitle">
               Объединил 3 платформы в единый E-commerce сервис и сократил путь до покупки с 5 до 3 шагов. Ускорил добавление в корзину с 15 до 8 секунд
             </p>
           </div>
-          <div class="marshall-page__tags" aria-label="Тип проекта">
-            <span class="marshall-page__tag">B2B &amp; B2C</span>
-            <span class="marshall-page__tag">Web</span>
-            <span class="marshall-page__tag">E-commerce</span>
-          </div>
-          <p class="marshall-page__role">
-            <span class="marshall-page__role-label">Роль</span>
-            <span class="marshall-page__role-dot" aria-hidden="true"></span>
-            <span>Продуктовый дизайнер</span>
-          </p>
-        </aside>
-        <div class="marshall-page__hero-frame">
+        </header>
+        <figure class="marshall-page__figure marshall-page__figure--hero">
           <img
-            class="marshall-page__shot marshall-page__shot--hero marshall-page__hero-image"
-            src="../assets/images/home/projects-marshall-figma-2040x1200.png?v=20260412-projects-421-792-2"
+            src="../assets/images/marshall/hero-preview-figma-v2.png"
             alt="Главный экран обновленного сайта MARSHALL"
+            width="4000"
+            height="3000"
             loading="eager"
             decoding="async"
             fetchpriority="high"
           />
-        </div>
+        </figure>
 
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Контекст задачи</h2>
@@ -93,13 +77,9 @@
           </p>
         </section>
 
-        <img
-          class="marshall-page__shot marshall-page__shot--fixed"
-          src="../assets/images/marshall/context-shot-figma-v2.png"
-          alt="Контекст проекта MARSHALL"
-          loading="lazy"
-          decoding="async"
-        />
+        <figure class="marshall-page__figure marshall-page__figure--context">
+          <img src="../assets/images/marshall/context-shot-figma-v2.png" alt="Мобильная версия сайта MARSHALL на телефоне в руке" width="4000" height="2667" loading="lazy" decoding="async" />
+        </figure>
 
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Проблемы</h2>
@@ -114,22 +94,20 @@
 
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Ограничения</h2>
-          <p class="marshall-page__text">Проект разрабатывался в условиях сложной продуктовой и бизнес-среды:</p>
-          <ul class="marshall-page__list">
-            <li>Несколько разрозненных продуктов с разной логикой и сценариями;</li>
-            <li>Необходимость сохранить привычные процессы для постоянных клиентов;</li>
-            <li>Консервативная аудитория с устоявшимися паттернами поведения;</li>
-            <li>Большое количество бизнес-требований от разных отделов.</li>
-          </ul>
+          <div>
+            <p class="marshall-page__text">Проект разрабатывался в условиях сложной продуктовой и бизнес-среды:</p>
+            <ul class="marshall-page__list">
+              <li>несколько разрозненных продуктов с разной логикой и сценариями;</li>
+              <li>необходимость сохранить привычные процессы для постоянных клиентов;</li>
+              <li>консервативная аудитория с устоявшимися паттернами поведения;</li>
+              <li>большое количество бизнес-требований от разных отделов.</li>
+            </ul>
+          </div>
         </section>
 
-        <img
-          class="marshall-page__shot marshall-page__shot--fixed"
-          src="../assets/images/marshall/constraints-shot-figma-v2.png"
-          alt="Ограничения проекта MARSHALL"
-          loading="lazy"
-          decoding="async"
-        />
+        <figure class="marshall-page__figure marshall-page__figure--constraints">
+          <img src="../assets/images/marshall/constraints-shot-figma-v2.png" alt="Коллаж разделов и материалов MARSHALL" width="3840" height="2160" loading="lazy" decoding="async" />
+        </figure>
 
         <section class="marshall-page__section marshall-page__section--compact">
           <h2 class="marshall-page__section-title">Цели</h2>
@@ -154,16 +132,17 @@
         />
 
         <section class="marshall-page__section marshall-page__hypotheses">
-          <h2 class="marshall-page__section-title">Гипотезы</h2>
-          <div class="marshall-page__hypotheses-content">
+          <div class="marshall-page__section">
+            <h2 class="marshall-page__section-title">Гипотезы</h2>
             <p class="marshall-page__text">
-              Я проанализировал существующие продукты MARSHALL, а также пользователей и готовые решения на рынке, что помогло мне получить инсайты, на основе которых я принял несколько решений:
+              Проанализировал поведение пользователей и обращения в поддержку — большинство проблем возникало на этапе карточки товара. Пользователи тратили до 20 секунд, чтобы понять интерфейс и часто покидали страницу. На основе анализа вывел несколько гипотез
             </p>
-
+          </div>
+          <div class="marshall-page__hypotheses-content">
             <div class="marshall-page__text-flow">
               <p class="marshall-page__text marshall-page__hypothesis-label">Гипотеза 1</p>
               <p class="marshall-page__text">
-                Если привести карточку товара к привычному e-commerce паттерну (убрать сходство с корзиной),то пользователи быстрее поймут интерфейс и реже будут покидать страницу, что снизит bounce rate и увеличит конверсию в добавление в корзину.
+                Если привести карточку товара к привычному e-commerce паттерну (убрать сходство с корзиной), то пользователи быстрее поймут интерфейс и реже будут покидать страницу, что снизит bounce rate и увеличит конверсию в добавление в корзину.
               </p>
             </div>
 
@@ -215,8 +194,6 @@
             <p class="marshall-page__solutions-metric">Оптимизация продукта: 3 сайта → 1 сервис</p>
           </article>
 
-          <hr class="marshall-page__divider" />
-
           <article class="marshall-page__solutions-item">
             <h3 class="marshall-page__subheading">Новая карточка товара</h3>
             <img
@@ -226,13 +203,16 @@
               loading="lazy"
               decoding="async"
             />
-            <p class="marshall-page__text">
-              Пользователю требовалось до 15–20 секунд, чтобы понять интерфейс и дойти до действия. Чтобы сократить его, я: структурировал карточку (изображение → характеристики → цена → действие); убрал лишние элементы; добавил блок доставки.
-            </p>
+            <div>
+              <p class="marshall-page__text">Пользователю требовалось до 15–20 секунд, чтобы понять интерфейс и дойти до действия. Чтобы сократить его, я:</p>
+              <ul class="marshall-page__list">
+                <li>структурировал карточку (изображение → характеристики → цена → действие);</li>
+                <li>убрал лишние элементы;</li>
+                <li>добавил блок доставки.</li>
+              </ul>
+            </div>
             <p class="marshall-page__solutions-metric">Добавление в корзину: 15 секунд → 8 секунд</p>
           </article>
-
-          <hr class="marshall-page__divider" />
 
           <article class="marshall-page__solutions-item">
             <h3 class="marshall-page__subheading">Ускорение покупки</h3>
@@ -243,16 +223,16 @@
               loading="lazy"
               decoding="async"
             />
-            <p class="marshall-page__text">Сократил путь от карточки до оформления заказа:</p>
-            <ul class="marshall-page__list">
-              <li>Сделал выбор доставки прямо в карточке;</li>
-              <li>Упростил оформление до 3 шагов;</li>
-              <li>Добавил прозрачную информацию о наличии.</li>
-            </ul>
+            <div>
+              <p class="marshall-page__text">Сократил путь от карточки до оформления заказа:</p>
+              <ul class="marshall-page__list">
+                <li>сделал выбор доставки прямо в карточке;</li>
+                <li>упростил оформление до 3 шагов;</li>
+                <li>добавил прозрачную информацию о наличии.</li>
+              </ul>
+            </div>
             <p class="marshall-page__solutions-metric">Флоу до покупки: 5 действий → 3 действия</p>
           </article>
-
-          <hr class="marshall-page__divider" />
 
           <article class="marshall-page__solutions-item">
             <h3 class="marshall-page__subheading">Дизайн-система и UI-кит</h3>
@@ -263,17 +243,19 @@
               loading="lazy"
               decoding="async"
             />
-            <p class="marshall-page__text">Разработал масштабируемую дизайн-систему:</p>
-            <ul class="marshall-page__list">
-              <li>220+ компонентов;</li>
-              <li>Единые состояния и паттерны;</li>
-              <li>Ускорение разработки новых разделов.</li>
-            </ul>
+            <div>
+              <p class="marshall-page__text">Разработал масштабируемую дизайн-систему:</p>
+              <ul class="marshall-page__list">
+                <li>220+ компонентов;</li>
+                <li>единые состояния и паттерны;</li>
+                <li>ускорение разработки новых разделов.</li>
+              </ul>
+            </div>
             <p class="marshall-page__solutions-metric">С нуля создал масштабируемую дизайн-систему и UI-кит</p>
           </article>
         </section>
 
-        <section class="marshall-page__section marshall-page__design">
+        <div class="marshall-page__section marshall-page__design">
           <img
             class="marshall-page__shot marshall-page__shot--design-400 marshall-page__design-shot marshall-page__design-shot--212"
             src="../assets/images/marshall/design-hero-v3.png"
@@ -289,28 +271,15 @@
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-454 marshall-page__design-shot marshall-page__design-shot--240"
-            src="../assets/images/marshall/design-laptop-pipes-v3.png"
-            alt="Ноутбук с интерфейсом MARSHALL на темной сцене"
-            loading="lazy"
-            decoding="async"
-          />
-          <img
             class="marshall-page__shot marshall-page__shot--design-400 marshall-page__design-shot marshall-page__design-shot--212"
             src="../assets/images/marshall/design-mobile-academy-v3.png"
             alt="Три мобильных сценария в приложении MARSHALL"
             loading="lazy"
             decoding="async"
           />
-          <div class="marshall-page__design-crop marshall-page__design-crop--212">
-            <img
-              class="marshall-page__design-crop-image"
-              src="../assets/images/marshall/design-laptop-user-v3.png?v=20260413-marshall-user-shot-2"
-              alt="Сценарий заказа на ноутбуке"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <figure class="marshall-page__figure marshall-page__figure--laptop">
+            <img src="../assets/images/marshall/design-laptop-v2.png" alt="Сценарий заказа на ноутбуке" width="4096" height="2731" loading="lazy" decoding="async" />
+          </figure>
           <img
             class="marshall-page__shot marshall-page__shot--design-332 marshall-page__design-shot marshall-page__design-shot--176"
             src="../assets/images/marshall/design-mobile-icons-v3.png"
@@ -319,9 +288,9 @@
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 marshall-page__design-shot marshall-page__design-shot--212"
-            src="../assets/images/marshall/design-catalog-cards-v3.png"
-            alt="Карточки товаров в каталоге MARSHALL"
+            class="marshall-page__shot marshall-page__shot--design-454 marshall-page__design-shot marshall-page__design-shot--240"
+            src="../assets/images/marshall/design-laptop-pipes-v3.png"
+            alt="Ноутбук с интерфейсом MARSHALL на фоне красных труб"
             loading="lazy"
             decoding="async"
           />
@@ -346,22 +315,24 @@
             loading="lazy"
             decoding="async"
           />
-        </section>
+        </div>
 
         <section class="marshall-page__section marshall-page__section--result">
           <h2 class="marshall-page__section-title">Результат</h2>
-          <p class="marshall-page__text">Объединил 3 сайта в 1 сервис, тем самым:</p>
-          <ul class="marshall-page__list">
-            <li>Оптимизировал процессы внутри компании, снял часть нагрузки с менеджеров и продактов;</li>
-            <li>Сформировал понятный основной сценарий взаимодействия;</li>
-            <li>Выстроил понятную логику продукта.</li>
-          </ul>
-          <p class="marshall-page__text marshall-page__result-metrics">
-            Добавление в корзину: 15 секунд → 8 секунд;<br />
-            Шаги до покупки: 5 шагов → 3 шага;<br />
-            Снижение брошенных корзин на 20%;<br />
-            Уменьшение нагрузки на поддержку на 50%.
-          </p>
+          <div>
+            <p class="marshall-page__text">Объединил 3 сайта в 1 сервис, тем самым:</p>
+            <ul class="marshall-page__list">
+              <li>Оптимизировал процессы внутри компании, снял часть нагрузки с менеджеров и продактов;</li>
+              <li>Сформировал понятный основной сценарий взаимодействия;</li>
+              <li>Выстроил понятную логику продукта.</li>
+            </ul>
+            <p class="marshall-page__text marshall-page__result-metrics">
+              Добавление в корзину: 15 секунд → 8 секунд;<br />
+              Шаги до покупки: 5 шагов → 3 шага;<br />
+              Снижение брошенных корзин на 20%;<br />
+              Уменьшение нагрузки на поддержку на 50%.
+            </p>
+          </div>
         </section>
 
         <img
@@ -382,39 +353,27 @@
         <section class="marshall-page__next-case" aria-label="Следующий проект">
           <h2 class="marshall-page__next-case-title">Следующий кейс</h2>
           <a
-            class="marshall-page__next-case-link"
+            class="marshall-page__next-case-link has-designed-preview"
             data-case-link
-            href="../hios/"
-            aria-label="Открыть следующий кейс: Дизайн операционной системы HiOS (Tecno и Infinix)"
+            data-preview-case="hios"
+            href="../hios/index.html"
+            aria-label="Открыть следующий кейс: HiOS"
           >
             <div class="marshall-page__next-case-preview-wrap">
               <img
                 class="marshall-page__next-case-preview"
                 src="../assets/images/hios/hero-preview.png"
-                alt="Следующий кейс: Дизайн операционной системы HiOS (Tecno и Infinix)"
+                data-design-src="../assets/images/hios/hero-preview.png"
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="marshall-page__next-case-bottom">
-              <div class="marshall-page__next-case-main">
-                <div class="marshall-page__next-case-copy">
-                  <p class="marshall-page__next-case-project-title">Дизайн операционной системы HiOS (Tecno и Infinix) ↳</p>
-                  <p class="marshall-page__next-case-project-description">
-                    Провел анализ рынка ОС в РФ и разработал дизайн-концепцию операционной системы с аудиторией 10+ млн. человек. В основе — русский культурный код. Ожидаем полугодовое удержание на уровне 70% и увеличение доли компании на рынке
-                  </p>
-                </div>
-                <p class="marshall-page__next-case-role">
-                  <span class="marshall-page__next-case-role-label">Роль</span>
-                  <span class="marshall-page__next-case-role-dot" aria-hidden="true"></span>
-                  <span class="marshall-page__next-case-role-text">UI/UX дизайнер</span>
-                </p>
-              </div>
-              <div class="marshall-page__next-case-tags" aria-label="Тип проекта">
-                <span class="marshall-page__next-case-tag">B2C</span>
-                <span class="marshall-page__next-case-tag">Mobile</span>
-                <span class="marshall-page__next-case-tag">Operating system</span>
-              </div>
+              <p class="marshall-page__next-case-project-title" data-design-title="HiOS">HiOS</p>
+              <p class="marshall-page__next-case-project-description">
+                Провел анализ рынка ОС в РФ и разработал дизайн-концепцию операционной системы с аудиторией 10+ млн. человек. В основе — российский культурный код
+              </p>
             </div>
           </a>
         </section>
@@ -454,6 +413,6 @@
         </div>
       </footer>
 
-    <script src="../js/main.js?v=20260928-spacing-header-1" defer></script>
+    <script src="../js/main.js?v=20261129-marshall" defer></script>
   </body>
 </html>

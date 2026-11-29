@@ -732,3 +732,223 @@ body.marshall-page .marshall-page__next-case {
 body.marshall-page.footer-in-view.footer-is-filled .case-chrome .hero__button {
   background: transparent;
 }
+
+/* MARSHALL case — Figma 7853:55265. */
+body.marshall-page--marshall {
+  --case-section-gap: 32px;
+}
+
+body.marshall-page--marshall .case-chrome__back {
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+body.marshall-page--marshall .case-chrome .hero__actions {
+  gap: 24px;
+}
+
+body.marshall-page--marshall .case-chrome .hero__button {
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #070707;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+body.marshall-page--marshall .case-chrome .hero__button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.marshall-page--marshall .marshall-page__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+body.marshall-page--marshall .marshall-page__subtitle {
+  width: min(540px, 100%);
+}
+
+body.marshall-page--marshall :is(.marshall-page__subtitle, .marshall-page__text, .marshall-page__list, .marshall-page__solutions-metric, .marshall-page__section-title, .marshall-page__subheading),
+body.marshall-page--marshall .marshall-page__text-flow p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+body.marshall-page--marshall :is(.marshall-page__text, .marshall-page__list, .marshall-page__solutions-metric, .marshall-page__section-title, .marshall-page__subheading),
+body.marshall-page--marshall .marshall-page__text-flow p {
+  font-weight: 500;
+}
+
+body.marshall-page--marshall :is(.marshall-page__intro-copy, .marshall-page__section) {
+  gap: 16px;
+}
+
+body.marshall-page--marshall .marshall-page__list {
+  padding-inline-start: 24px;
+}
+
+body.marshall-page--marshall .marshall-page__list li + li {
+  margin-top: 0;
+}
+
+body.marshall-page--marshall :is(.marshall-page__hypotheses, .marshall-page__solutions) {
+  gap: 32px;
+}
+
+body.marshall-page--marshall .marshall-page__text-flow {
+  gap: 4px;
+}
+
+body.marshall-page--marshall .marshall-page__solutions > .marshall-page__section-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+body.marshall-page--marshall :is(.marshall-page__solutions-item, .marshall-page__section--result, .marshall-page__next-case) {
+  gap: 24px;
+}
+
+body.marshall-page--marshall .marshall-page__solutions-metric::before {
+  margin-top: 6px;
+}
+
+body.marshall-page--marshall .marshall-page__result-metrics {
+  margin-top: 24px !important;
+}
+
+.marshall-page__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 400;
+  margin: 0;
+  overflow: hidden;
+}
+
+.marshall-page__figure img {
+  position: absolute;
+  top: var(--crop-top);
+  left: var(--crop-left);
+  width: var(--crop-width);
+  max-width: none;
+  height: auto;
+}
+
+.marshall-page__figure--hero {
+  --crop-width: 145.29%;
+  --crop-left: -21.45%;
+  --crop-top: -39.39%;
+}
+
+.marshall-page__figure--context {
+  --crop-width: 109.99%;
+  --crop-left: -5%;
+  --crop-top: -6.67%;
+}
+
+.marshall-page__figure--constraints {
+  --crop-width: 115.88%;
+  --crop-left: -7.91%;
+  --crop-top: -5.41%;
+}
+
+.marshall-page__figure--laptop {
+  --crop-width: 151.03%;
+  --crop-left: -18.99%;
+  --crop-top: -16.49%;
+}
+
+body.marshall-page--marshall .marshall-page__shot {
+  aspect-ratio: var(--shot-ratio, 680 / 400);
+  object-fit: cover;
+}
+
+body.marshall-page--marshall .marshall-page__shot--checkout { --shot-ratio: 680 / 378; }
+body.marshall-page--marshall .marshall-page__shot--design-332 { --shot-ratio: 680 / 332; }
+body.marshall-page--marshall .marshall-page__shot--design-454 { --shot-ratio: 680 / 454; }
+body.marshall-page--marshall .marshall-page__shot--result { --shot-ratio: 680 / 488; }
+
+body.marshall-page--marshall .marshall-page__content > .marshall-page__section + .marshall-page__shot {
+  margin-top: 0;
+}
+
+body.marshall-page--marshall .marshall-page__next-case {
+  margin-top: 32px;
+}
+
+body.marshall-page--marshall .marshall-page__next-case-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+body.marshall-page--marshall .marshall-page__next-case-link {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body.marshall-page--marshall .marshall-page__next-case-preview-wrap {
+  position: relative;
+  border-radius: 0;
+}
+
+body.marshall-page--marshall .has-designed-preview .marshall-page__next-case-preview {
+  position: absolute;
+  top: -11.44%;
+  left: -10%;
+  width: 120%;
+  max-width: none;
+  height: auto;
+}
+
+.marshall-page--marshall .marshall-page__next-case-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(380px, 66%);
+  align-items: start;
+  gap: 16px;
+}
+
+.marshall-page--marshall .marshall-page__next-case-project-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.marshall-page--marshall .marshall-page__next-case-project-description {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+@media (max-width: 1199px) {
+  body.marshall-page--marshall .case-chrome .hero__button {
+    height: 44px;
+  }
+
+  body.marshall-page--marshall .marshall-page__content {
+    padding-top: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  body.marshall-page--marshall .marshall-page__content {
+    width: calc(100% - 32px);
+  }
+
+  .marshall-page--marshall .marshall-page__next-case-bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

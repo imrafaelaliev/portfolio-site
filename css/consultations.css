@@ -1,4 +1,4 @@
-/* Consultations: Figma 6381:53511 / 6381:54249 (teaser states), 6104:27781 (page). */
+/* Consultations: Figma 7589:56528 / 7589:57265 (teaser states), 6104:27781 (page). */
 @font-face {
   font-family: "Inter Tight Cortisol";
   src: url("../assets/fonts/InterTight-ExtraBold-Cortisol.woff2") format("woff2");
@@ -42,8 +42,8 @@
   z-index: 90;
   isolation: isolate;
   margin-top: 0 !important;
-  padding: 36px 32px calc(var(--section-gap) + 36px);
-  scroll-margin-top: 160px;
+  padding: 64px 32px calc(var(--section-gap) + 64px);
+  scroll-margin-top: clamp(0px, calc(100svh - 800px), 160px);
   color: #070707;
   font-family: "Inter Tight", Arial, sans-serif;
   font-weight: 500;
@@ -53,7 +53,9 @@
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: url("../assets/images/consultations/beach-background.webp") center / cover no-repeat;
+  background:
+    linear-gradient(180deg, transparent, rgb(255 255 255 / 20%) 80.826%),
+    url("../assets/images/consultations/beach-background.webp") center / cover no-repeat;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -169,8 +171,8 @@
 .consultations-teaser__photo {
   position: relative;
   flex-shrink: 0;
-  width: 286px;
-  height: 368px;
+  width: min(286px, 100%);
+  aspect-ratio: 286 / 368;
 }
 
 .consultations-teaser__photo img {
@@ -192,23 +194,30 @@
 }
 
 .consultations-teaser__description {
-  width: 100%;
-  min-height: 96px;
+  width: min(528px, 100%);
+  min-height: 40px;
   margin: 0;
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
   text-align: center;
-  text-transform: none;
-  letter-spacing: 0;
   white-space: pre-wrap;
 }
 
+[data-cortisol="low"] .consultations-teaser__description {
+  width: min(398px, 100%);
+  white-space: normal;
+}
+
 .consultations-teaser__more {
+  --consultation-button-fill: transparent;
   margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 [data-cortisol="low"] .consultations-teaser__more {
+  --consultation-button-fill: #fff;
   border: 0;
 }
 
@@ -463,11 +472,9 @@
     max-width: 560px;
   }
 
-  .consultations-teaser__description {
-    min-height: 0;
-    font-size: 24px;
-    line-height: 28px;
-    white-space: normal;
+  .consultations-teaser__heading {
+    font-size: min(80px, 24vw);
+    height: 1em;
   }
 
   .consultation-page__layout {

@@ -69,15 +69,27 @@
 
   const hero = document.querySelector('.home--rebuild .hero--figma');
   if (hero) {
+    const about = document.querySelector('#about.about-intro');
+    const workCollage = document.querySelector('#work-collage');
+    const projects = document.querySelector('#projects.projects--redesign');
+    const heroActions = document.querySelector('.site-chrome .hero__actions');
     const portfolioFooter = document.querySelector('#contacts.portfolio-footer');
     const updateHeroChrome = () => {
       const heroBottom = hero.getBoundingClientRect().bottom;
-      const actionsTop = document.querySelector('.site-chrome .hero__actions').getBoundingClientRect().top;
+      const actionsTop = heroActions.getBoundingClientRect().top;
+      const aboutRect = about?.getBoundingClientRect();
+      const collageRect = workCollage?.getBoundingClientRect();
+      const projectsRect = projects?.getBoundingClientRect();
+      const navTop = window.innerHeight - 48;
       const footerRect = portfolioFooter?.getBoundingClientRect();
       if (portfolioFooter && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
         portfolioFooter.classList.add('is-filled');
       }
       document.body.classList.toggle('about-intro-visible', heroBottom <= 32);
+      document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= actionsTop && aboutRect.bottom > actionsTop);
+      document.body.classList.toggle('collage-behind-header', !!collageRect && collageRect.top < actionsTop + 16 && collageRect.bottom > actionsTop);
+      document.body.classList.toggle('collage-behind-nav', !!collageRect && collageRect.top < navTop + 16 && collageRect.bottom > navTop);
+      document.body.classList.toggle('projects-behind-header', !!projectsRect && projectsRect.top <= actionsTop && projectsRect.bottom > actionsTop);
       document.body.classList.toggle('hero-controls-on-white', heroBottom <= actionsTop);
       document.body.classList.toggle('hero-menu-on-white', heroBottom <= 68);
       document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= actionsTop && footerRect.bottom > actionsTop);
@@ -111,36 +123,48 @@
       }
     }
 
-    const ovalImage = hero.querySelector('.hero__oval-image');
-    const previewNodes = document.querySelectorAll(
-      '#projects .project-showcase__image, .mentions-reel__media img'
-    );
-    const previews = Array.from(previewNodes, (node) => ({
-      src: node.getAttribute('src'),
-      alt: node.getAttribute('alt') || 'Работа из портфолио'
-    })).filter((item, index, items) => item.src && items.findIndex((candidate) => candidate.src === item.src) === index);
+    const slideshow = hero.querySelector('.hero__slideshow');
+    const slides = Array.from(slideshow?.querySelectorAll('.hero__slide') || []);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeSlide = 0;
+    let slideshowTimer = 0;
+    let heroVisible = true;
+    let slidesReady = false;
 
-    if (previews.length > 1) {
-      let currentSrc = ovalImage.getAttribute('src');
-      let loading = false;
+    const updateSlideshow = () => {
+      window.clearInterval(slideshowTimer);
+      slideshowTimer = 0;
+      if (!slidesReady || slides.length < 2 || !heroVisible || document.hidden || reducedMotion.matches ||
+          document.documentElement.classList.contains('hero-intro-playing')) return;
 
-      window.setInterval(() => {
-        if (loading) return;
-        const choices = previews.filter((item) => item.src !== currentSrc);
-        const next = choices[Math.floor(Math.random() * choices.length)];
-        const incoming = new Image();
-        loading = true;
-        incoming.onload = () => {
-          ovalImage.src = next.src;
-          ovalImage.alt = next.alt;
-          currentSrc = next.src;
-          loading = false;
-        };
-        incoming.onerror = () => {
-          loading = false;
-        };
-        incoming.src = next.src;
-      }, 500);
+      slideshowTimer = window.setInterval(() => {
+        const nextIndex = (activeSlide + 1) % slides.length;
+        const nextSlide = slides[nextIndex];
+        if (!nextSlide.complete || !nextSlide.naturalWidth) return;
+        slides[activeSlide].classList.remove('is-active');
+        slides[activeSlide].setAttribute('aria-hidden', 'true');
+        nextSlide.classList.add('is-active');
+        nextSlide.removeAttribute('aria-hidden');
+        activeSlide = nextIndex;
+      }, 1000);
+    };
+
+    if (slides.length) {
+      Promise.all(slides.map((slide) => slide.decode().catch(() => {}))).then(() => {
+        slidesReady = true;
+        updateSlideshow();
+      });
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        updateSlideshow();
+      }).observe(hero);
+      new MutationObserver(updateSlideshow).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['class']
+      });
+      document.addEventListener('visibilitychange', updateSlideshow);
+      reducedMotion.addEventListener('change', updateSlideshow);
+      window.addEventListener('pagehide', () => window.clearInterval(slideshowTimer));
+      window.addEventListener('pageshow', updateSlideshow);
     }
   }
 
@@ -149,6 +173,7 @@
     const media = Array.from(mentionsSection.querySelectorAll('.mentions-reel__media'));
     const currentLabel = mentionsSection.querySelector('.mentions-reel__current');
     const mobileLayout = window.matchMedia('(max-width: 1199px)');
+    mentionsSection.style.setProperty('--mentions-slides', String(media.length));
     let activeIndex = -1;
     let scrollFrame = 0;
 
@@ -404,8 +429,8 @@
     return copy.textContent.replace(/\s+/g, ' ').trim();
   };
 
-  const buildCaseSequenceFromCards = (cards = []) =>
-    cards
+  const buildCaseSequenceFromCards = (cards = []) => {
+    const sequence = cards
       .map((card) => {
         const caseLink = card.matches('a[data-case-link]') ? card : card.querySelector('a[data-case-link]');
         if (!caseLink) return null;
@@ -415,7 +440,7 @@
 
         const fallback = caseMetaBySlug.get(slug);
         const titleNode = card.querySelector('.project-showcase__title, .project-item__title, .mentions__caption');
-        const domTitle = getProjectTitle(titleNode);
+        const domTitle = card.dataset.caseTitle || getProjectTitle(titleNode);
         const imageNode = card.querySelector('.project-showcase__image, .project-item__desktop .project-card__cover, .project-card__cover, .mentions__cover img, img');
         const domImage = imageNode ? (imageNode.getAttribute('src') || '').trim() : '';
         const descriptionNode = card.querySelector('.project-showcase__description, .project-item__desktop .project-card__description, .project-card__description');
@@ -437,6 +462,12 @@
         };
       })
       .filter(Boolean);
+
+    if (!sequence.length) return sequence;
+
+    const listedSlugs = new Set(sequence.map(({ slug }) => slug));
+    return sequence.concat(FALLBACK_CASE_SEQUENCE.filter(({ slug }) => !listedSlugs.has(slug)));
+  };
 
   const storeCaseSequenceFromHome = () => {
     if (!document.body.classList.contains('home')) return;
@@ -472,7 +503,7 @@
       const currentCase = sequence.find((entry) => entry.slug === getCurrentCaseSlug());
       const caseHeading = document.querySelector('body.marshall-page .marshall-page__title');
       if (currentCase && caseHeading) {
-        if (getProjectTitle(caseHeading) !== currentCase.title) {
+        if (!caseHeading.hasAttribute('data-case-heading-static') && getProjectTitle(caseHeading) !== currentCase.title) {
           caseHeading.textContent = currentCase.title;
         }
         document.title = `${currentCase.title} — кейс Рафаэля Алиева`;
@@ -516,6 +547,19 @@
 
     const imageSource = toCasePreviewSrc(nextCaseResolved.image);
     const nextCaseImage = nextCaseLink.querySelector('.marshall-page__next-case-preview');
+    if (nextCaseLink.hasAttribute('data-preview-case')) {
+      const title = nextCaseLink.querySelector('.marshall-page__next-case-project-title');
+      const description = nextCaseLink.querySelector('.marshall-page__next-case-project-description');
+      const useDesignedPreview = nextCase.slug === nextCaseLink.dataset.previewCase;
+      const previewSource = useDesignedPreview ? nextCaseImage.dataset.designSrc : imageSource;
+      title.textContent = useDesignedPreview ? title.dataset.designTitle : nextCaseResolved.title;
+      description.textContent = nextCaseResolved.summary || '';
+      nextCaseLink.setAttribute('aria-label', `Открыть следующий кейс: ${title.textContent}`);
+      nextCaseLink.classList.toggle('has-designed-preview', useDesignedPreview);
+      if (previewSource) nextCaseImage.setAttribute('src', previewSource);
+      return;
+    }
+
     if (nextCaseImage) {
       if (imageSource) nextCaseImage.setAttribute('src', imageSource);
       nextCaseImage.setAttribute('alt', `Следующий кейс: ${nextCaseResolved.title}`);
@@ -638,77 +682,6 @@
   syncNextCaseCard();
   refreshCaseSequenceFromHomePage();
 
-  const initCompaniesHover = () => {
-    const companiesCanvas = document.querySelector('.home.home--rebuild .companies--figma .companies__canvas');
-    if (!companiesCanvas) return;
-
-    const clusterNode = companiesCanvas.querySelector('.companies__cluster');
-    const items = Array.from(companiesCanvas.querySelectorAll('.companies__item'));
-    const detailsNode = companiesCanvas.querySelector('.companies__details');
-    const titleNode = detailsNode?.querySelector('.companies__details-title');
-    const descriptionNode = detailsNode?.querySelector('.companies__details-description');
-
-    if (!clusterNode || !items.length || !detailsNode || !titleNode || !descriptionNode) return;
-
-    const hoverMedia = window.matchMedia('(min-width: 1200px) and (hover: hover) and (pointer: fine)');
-    let activeItem = null;
-
-    const resetHover = () => {
-      if (!activeItem) return;
-      activeItem = null;
-      clusterNode.classList.remove('is-hovering');
-      detailsNode.classList.remove('is-visible');
-      items.forEach((item) => item.classList.remove('is-active'));
-      titleNode.textContent = '';
-      descriptionNode.textContent = '';
-    };
-
-    const activateItem = (item) => {
-      if (!hoverMedia.matches) return;
-      const title = (item.dataset.companyTitle || '').trim();
-      const description = (item.dataset.companyDescription || '').trim();
-      if (!title) return;
-      if (activeItem === item) return;
-
-      activeItem = item;
-      clusterNode.classList.add('is-hovering');
-      detailsNode.classList.add('is-visible');
-      items.forEach((node) => node.classList.toggle('is-active', node === item));
-      titleNode.textContent = title;
-      descriptionNode.textContent = description;
-      detailsNode.style.top = `${clusterNode.offsetTop + item.offsetTop + 8}px`;
-    };
-
-    clusterNode.addEventListener('pointermove', (event) => {
-      const itemNode = event.target.closest('.companies__item');
-      if (!itemNode || !clusterNode.contains(itemNode)) {
-        resetHover();
-        return;
-      }
-      activateItem(itemNode);
-    });
-
-    items.forEach((item) => {
-      item.addEventListener('pointerenter', () => activateItem(item));
-      item.addEventListener('focus', () => activateItem(item));
-      item.addEventListener('blur', () => {
-        if (!clusterNode.contains(document.activeElement)) resetHover();
-      });
-    });
-
-    clusterNode.addEventListener('pointerleave', resetHover);
-
-    const updateMode = () => {
-      resetHover();
-      items.forEach((item) => { item.disabled = !hoverMedia.matches; });
-    };
-
-    hoverMedia.addEventListener('change', updateMode);
-    updateMode();
-  };
-
-  initCompaniesHover();
-
   const caseFooter = document.querySelector('body.marshall-page #contacts.portfolio-footer');
   if (caseFooter) {
     const fillCaseFooter = () => {
@@ -727,16 +700,9 @@
 
   if (document.body.classList.contains('home--rebuild') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const motionSelectors = [
-      '.about-intro__headline',
-      '.about-intro__tagline',
-      '.about-intro__collage',
-      '.about-intro__lead',
-      '.about-intro__orbit',
-      '.companies__title',
-      '.companies__cluster',
-      '.project-showcase__card',
+      '.about-intro__copy',
+      '.about-intro__logos',
       '.mentions-reel__heading',
-      '.concepts-grid__heading',
       '.concepts-grid__card',
       '.portfolio-footer__art',
       '.portfolio-footer__contacts',
