@@ -5377,10 +5377,6 @@ main {
   transform: translateY(0);
 }
 
-.hero-controls-on-white .site-chrome .hero__menu-toggle {
-  background: #fff;
-}
-
 @media (max-width: 1199px) {
   .site-chrome .hero__menu-toggle {
     position: fixed;
@@ -5582,14 +5578,19 @@ main {
   aspect-ratio: 1028 / 600;
 }
 
-.project-showcase__placeholder {
-  background: #e0e0e0;
-}
-
 .project-showcase__image {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.project-showcase__media--video {
+  position: relative;
+}
+
+.project-showcase__media--video .project-showcase__image {
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 900px) {
@@ -5667,7 +5668,8 @@ main {
   object-fit: cover;
 }
 
-.concepts-grid__video-frame {
+.concepts-grid__video-frame,
+.project-showcase__video-frame {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -5684,7 +5686,13 @@ main {
   width: 234.375%;
 }
 
-.concepts-grid__video-frame.is-playing {
+.project-showcase__media--wide .project-showcase__video-frame {
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.concepts-grid__video-frame.is-playing,
+.project-showcase__video-frame.is-playing {
   opacity: 1;
 }
 
@@ -5861,14 +5869,6 @@ main {
   font-size: 14px;
   font-weight: 600;
   line-height: 17px;
-}
-
-.footer-in-view .site-chrome .hero__menu-toggle {
-  background: #fff;
-}
-
-.footer-in-view.footer-is-filled .site-chrome .hero__menu-toggle {
-  background: transparent;
 }
 
 .footer-in-view .site-chrome .hero__mini-signature {
@@ -6336,15 +6336,6 @@ main {
 }
 
 @media (min-width: 768px) {
-  .home--hero-2026.about-intro-visible:not(.footer-in-view) .site-chrome::before {
-    position: fixed;
-    z-index: 48;
-    inset: 0 0 auto;
-    height: 88px;
-    background: #fff;
-    content: "";
-  }
-
   .home--hero-2026.about-intro-visible:not(.footer-in-view) .site-chrome .about-intro__actions {
     display: flex;
   }
@@ -6458,14 +6449,6 @@ main {
   .home--hero-2026 .site-chrome .hero__menu-icon {
     width: 44px;
     height: 44px;
-  }
-
-  .home--hero-2026.hero-controls-on-white .site-chrome:not(.is-menu-open) .hero__menu-toggle {
-    background: rgb(255 255 255 / 92%);
-  }
-
-  .home--hero-2026.footer-in-view .site-chrome:not(.is-menu-open) .hero__menu-toggle {
-    background: transparent;
   }
 
   .home--hero-2026 .site-chrome.is-menu-open .hero__menu-toggle,

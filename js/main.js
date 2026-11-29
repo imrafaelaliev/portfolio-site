@@ -60,7 +60,6 @@
       }
       document.body.classList.toggle('about-intro-visible', heroBottom <= 32);
       document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= headerTop && aboutRect.bottom > headerTop);
-      document.body.classList.toggle('hero-controls-on-white', heroBottom <= headerTop);
       document.body.classList.toggle('hero-menu-on-white', heroBottom <= 68);
       document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= headerTop && footerRect.bottom > headerTop);
       document.body.classList.toggle('footer-is-filled', !!portfolioFooter?.classList.contains('is-filled'));
@@ -138,10 +137,10 @@
     }
   }
 
-  const conceptVideos = Array.from(document.querySelectorAll('.concepts-grid__video-frame'));
-  if (conceptVideos.length) {
+  const vimeoFrames = Array.from(document.querySelectorAll('.concepts-grid__video-frame, .project-showcase__video-frame'));
+  if (vimeoFrames.length) {
     if (window.Vimeo?.Player) {
-      conceptVideos.forEach((video) => {
+      vimeoFrames.forEach((video) => {
         const player = new window.Vimeo.Player(video);
         player.on('play', () => video.classList.add('is-playing'));
         player.on('error', () => video.classList.remove('is-playing'));
@@ -149,7 +148,7 @@
     }
     window.addEventListener('message', (event) => {
       if (event.origin !== 'https://player.vimeo.com') return;
-      const video = conceptVideos.find((frame) => frame.contentWindow === event.source);
+      const video = vimeoFrames.find((frame) => frame.contentWindow === event.source);
       if (!video) return;
       let payload = event.data;
       if (typeof payload === 'string') {

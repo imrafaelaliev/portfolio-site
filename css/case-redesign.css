@@ -669,15 +669,6 @@ body.marshall-page .marshall-page__next-case {
     padding-top: 112px;
   }
 
-  body.marshall-page .case-chrome::before {
-    position: fixed;
-    z-index: 48;
-    inset: 0 0 auto;
-    height: 88px;
-    background: #fff;
-    content: "";
-  }
-
   body.marshall-page .case-chrome .hero__side-nav {
     position: fixed;
     z-index: 50;
