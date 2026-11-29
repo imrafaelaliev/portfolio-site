@@ -6422,10 +6422,24 @@ main {
   animation: hero-ui-reveal 0.75s ease both;
 }
 
-.home--hero-2026 .site-chrome .hero__actions {
+.home--hero-2026 .site-chrome :is(.hero__actions, .about-intro__actions) {
   top: var(--hero-header-top);
-  right: calc(50% + var(--hero-header-inset));
   gap: 24px;
+}
+
+.home--hero-2026 .site-chrome .hero__actions {
+  right: calc(50% + var(--hero-header-inset));
+}
+
+.home--hero-2026 .site-chrome .about-intro__actions {
+  position: fixed;
+  right: var(--hero-header-inset);
+  z-index: 50;
+  display: none;
+}
+
+.home--hero-2026.about-block-in-view .site-chrome .about-intro__actions {
+  display: flex;
 }
 
 .home--hero-2026 .site-chrome .hero__button {
@@ -6525,6 +6539,9 @@ main {
 
   .home--hero-2026 .site-chrome .hero__actions {
     right: var(--hero-header-inset);
+  }
+
+  .home--hero-2026 .site-chrome :is(.hero__actions, .about-intro__actions) {
     gap: 16px;
   }
 
