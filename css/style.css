@@ -5705,11 +5705,6 @@ main {
   width: 234.375%;
 }
 
-.project-showcase__media--wide .project-showcase__video-frame {
-  height: auto;
-  aspect-ratio: 4 / 3;
-}
-
 .concepts-grid__video-frame.is-playing,
 .project-showcase__video-frame.is-playing {
   opacity: 1;
