@@ -5489,9 +5489,9 @@ main {
 .projects--redesign .project-showcase {
   display: grid;
   gap: clamp(48px, 7vw, 100px);
-  width: min(100%, 1440px);
+  width: min(100%, var(--portfolio-canvas-max-width, 1440px));
   margin-inline: auto;
-  padding-inline: clamp(16px, 2.22vw, 32px);
+  padding-inline: var(--portfolio-gutter, 32px);
 }
 
 .project-showcase__card {
@@ -5641,6 +5641,10 @@ main {
     scroll-margin-top: 48px;
   }
 
+  .projects--redesign .project-showcase {
+    padding-inline: 16px;
+  }
+
   .project-showcase__card {
     gap: 32px;
   }
@@ -5653,7 +5657,7 @@ main {
 /* Concepts — Figma 7589:58088. */
 .home.home--rebuild main > section.concepts-grid.section {
   margin-top: 0 !important;
-  padding: 32px !important;
+  padding: var(--portfolio-gutter, 32px) !important;
   background: #fff;
 }
 
@@ -5661,7 +5665,7 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  width: min(1376px, 100%);
+  width: min(100%, calc(var(--portfolio-canvas-max-width, 1440px) - 2 * var(--portfolio-gutter, 32px)));
   margin: 0 auto;
 }
 
@@ -6107,7 +6111,7 @@ main {
 
 .work-collage__image {
   display: block;
-  width: min(100%, 1440px);
+  width: min(100%, var(--portfolio-canvas-max-width, 1440px));
   height: auto;
   margin-inline: auto;
 }
@@ -6228,16 +6232,17 @@ main {
 
 /* Portfolio hero — Figma 7589:61135; preview set 7589:62400. */
 .home--hero-2026 {
+  --portfolio-gutter: 32px;
   --hero-header-top: 32px;
-  --hero-header-inset: 32px;
+  --hero-header-inset: var(--portfolio-gutter);
   --hero-height: max(400px, 100svh);
   --hero-content-top: 88px;
   --hero-content-bottom: 32px;
   --hero-content-height: calc(var(--hero-height) - var(--hero-content-top) - var(--hero-content-bottom));
   --hero-content-center: calc(50% + (var(--hero-content-top) - var(--hero-content-bottom)) / 2);
   /* Keep the two columns together when the viewport is much wider than the slideshow can grow. */
-  --hero-canvas-max-width: clamp(1440px, calc(2 * (var(--hero-content-height) + var(--hero-header-inset) + 8px)), 1920px);
-  --hero-page-inset: max(var(--hero-header-inset), calc((100% - var(--hero-canvas-max-width)) / 2 + var(--hero-header-inset)));
+  --portfolio-canvas-max-width: clamp(1440px, calc(2 * (var(--hero-content-height) + var(--portfolio-gutter) + 8px)), 1920px);
+  --hero-page-inset: max(var(--hero-header-inset), calc((100% - var(--portfolio-canvas-max-width)) / 2 + var(--hero-header-inset)));
 }
 
 .home--hero-2026 .hero--figma {
@@ -6358,7 +6363,7 @@ main {
 
 @media (min-width: 768px) {
   .home--hero-2026 .hero--figma .hero__canvas {
-    width: min(100%, var(--hero-canvas-max-width));
+    width: min(100%, var(--portfolio-canvas-max-width));
     min-height: 0;
     margin-inline: auto;
   }
