@@ -4934,7 +4934,6 @@ main {
 
 .hero-intro-playing .hero--figma .hero__profile,
 .hero-intro-playing .hero--figma .hero__oval,
-.hero-intro-playing .site-chrome .hero__actions,
 .hero-intro-playing .site-chrome .hero__availability,
 .hero-intro-playing .site-chrome .hero__side-nav,
 .hero-intro-playing .site-chrome .hero__menu-toggle {
@@ -4944,7 +4943,6 @@ main {
 
 .hero-intro-complete .hero--figma .hero__profile,
 .hero-intro-complete .hero--figma .hero__oval,
-.hero-intro-complete .site-chrome .hero__actions,
 .hero-intro-complete .site-chrome .hero__availability,
 .hero-intro-complete .site-chrome .hero__side-nav,
 .hero-intro-complete .site-chrome .hero__menu-toggle {
@@ -5270,7 +5268,7 @@ main {
 }
 
 .home--rebuild .site-chrome .hero__actions {
-  position: absolute;
+  position: fixed;
   top: 32px;
   right: 32px;
   z-index: 50;
@@ -6318,20 +6316,10 @@ main {
   animation: hero-ui-reveal 0.75s ease both;
 }
 
-.home--hero-2026 .site-chrome :is(.hero__actions, .about-intro__actions) {
+.home--hero-2026 .site-chrome .hero__actions {
   top: var(--hero-header-top);
   right: var(--hero-page-inset);
   gap: 24px;
-}
-
-.home--hero-2026 .site-chrome .about-intro__actions {
-  position: fixed;
-  z-index: 50;
-  display: none;
-}
-
-.home--hero-2026.about-block-in-view .site-chrome .about-intro__actions {
-  display: flex;
 }
 
 .home--hero-2026 .site-chrome :is(.hero__context-actions, .hero__availability) {
@@ -6378,10 +6366,6 @@ main {
 
   .home--hero-2026 .hero__slide {
     object-fit: contain;
-  }
-
-  .home--hero-2026.about-intro-visible:not(.footer-in-view) .site-chrome .about-intro__actions {
-    display: flex;
   }
 
   .home--hero-2026 .site-chrome .hero__menu-toggle {
@@ -6475,7 +6459,7 @@ main {
     right: var(--hero-header-inset);
   }
 
-  .home--hero-2026 .site-chrome :is(.hero__actions, .about-intro__actions),
+  .home--hero-2026 .site-chrome .hero__actions,
   .home--hero-2026 .site-chrome .hero__context-actions {
     gap: 8px;
   }
@@ -6502,11 +6486,10 @@ main {
     border: 2px solid #070707;
   }
 
-  .home--hero-2026 .site-chrome.is-menu-open :is(.hero__actions, .about-intro__actions) {
+  .home--hero-2026 .site-chrome.is-menu-open .hero__actions {
     visibility: hidden;
   }
 
-  .home--hero-2026.footer-in-view .site-chrome .hero__context-actions,
   .home--hero-2026 .site-chrome.is-menu-open .hero__context-actions {
     position: fixed;
     z-index: 50;

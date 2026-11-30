@@ -47,19 +47,16 @@
 
   const hero = document.querySelector('.home--rebuild .hero--figma');
   if (hero) {
-    const about = document.querySelector('#about.about-intro');
     const heroActions = document.querySelector('.site-chrome .hero__actions');
     const portfolioFooter = document.querySelector('#contacts.portfolio-footer');
     const updateHeroChrome = () => {
       const heroBottom = hero.getBoundingClientRect().bottom;
-      const headerTop = heroActions.getBoundingClientRect().top + window.scrollY;
-      const aboutRect = about?.getBoundingClientRect();
+      const headerTop = heroActions.getBoundingClientRect().top;
       const footerRect = portfolioFooter?.getBoundingClientRect();
       if (portfolioFooter && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
         portfolioFooter.classList.add('is-filled');
       }
       document.body.classList.toggle('about-intro-visible', heroBottom <= 32);
-      document.body.classList.toggle('about-block-in-view', !!aboutRect && aboutRect.top <= headerTop && aboutRect.bottom > headerTop);
       document.body.classList.toggle('hero-menu-on-white', heroBottom <= 68);
       document.body.classList.toggle('footer-in-view', !!footerRect && footerRect.top <= headerTop && footerRect.bottom > headerTop);
       document.body.classList.toggle('footer-is-filled', !!portfolioFooter?.classList.contains('is-filled'));
