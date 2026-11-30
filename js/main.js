@@ -115,7 +115,7 @@
         nextSlide.classList.add('is-active');
         nextSlide.removeAttribute('aria-hidden');
         activeSlide = nextIndex;
-      }, 1000);
+      }, 700);
     };
 
     if (slides.length) {
