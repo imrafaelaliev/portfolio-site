@@ -640,11 +640,6 @@ body.marshall-page .case-chrome .hero__button {
   line-height: 16px;
 }
 
-body.marshall-page .case-chrome .hero__button:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 body.marshall-page .case-chrome .hero__availability,
 body.marshall-page .case-chrome .hero__side-nav {
   display: none;
@@ -662,6 +657,11 @@ body.marshall-page .marshall-page__content > .marshall-page__section + .marshall
 
 body.marshall-page .marshall-page__next-case {
   margin: 0;
+}
+
+body.marshall-page .marshall-page__next-case-project-title {
+  width: fit-content;
+  max-width: 100%;
 }
 
 @media (min-width: 1200px) {

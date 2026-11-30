@@ -195,11 +195,6 @@
   line-height: 20px;
 }
 
-.consultations-teaser__more:is(:hover, :focus-visible) {
-  background: #262626;
-  color: #fff;
-}
-
 .consultation-page {
   --consultation-button-fill: transparent;
   min-height: 100svh;
