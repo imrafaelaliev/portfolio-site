@@ -759,7 +759,7 @@ body.marshall-page .marshall-page__next-case {
   }
 }
 
-/* MARSHALL case — Figma 7853:55265. */
+/* MARSHALL case — Figma 7863:20279. */
 body.marshall-page--marshall {
   --case-section-gap: 32px;
 }
@@ -771,7 +771,8 @@ body.marshall-page--marshall .marshall-page__title {
 }
 
 body.marshall-page--marshall .marshall-page__subtitle {
-  width: min(540px, 100%);
+  width: min(550px, 100%);
+  font-weight: 500;
 }
 
 body.marshall-page--marshall :is(.marshall-page__subtitle, .marshall-page__text, .marshall-page__list, .marshall-page__solutions-metric, .marshall-page__section-title, .marshall-page__subheading),
@@ -780,9 +781,13 @@ body.marshall-page--marshall .marshall-page__text-flow p {
   line-height: 24px;
 }
 
-body.marshall-page--marshall :is(.marshall-page__text, .marshall-page__list, .marshall-page__solutions-metric, .marshall-page__section-title, .marshall-page__subheading),
+body.marshall-page--marshall :is(.marshall-page__text, .marshall-page__list, .marshall-page__solutions-metric),
 body.marshall-page--marshall .marshall-page__text-flow p {
   font-weight: 500;
+}
+
+body.marshall-page--marshall :is(.marshall-page__section-title, .marshall-page__subheading) {
+  font-weight: 600;
 }
 
 body.marshall-page--marshall :is(.marshall-page__intro-copy, .marshall-page__section) {
@@ -910,7 +915,7 @@ body.marshall-page--marshall .has-designed-preview .marshall-page__next-case-pre
 
 .marshall-page--marshall .marshall-page__next-case-bottom {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(380px, 66%);
+  grid-template-columns: minmax(0, 1fr) min(416px, 66%);
   align-items: start;
   gap: 16px;
 }
@@ -924,8 +929,8 @@ body.marshall-page--marshall .has-designed-preview .marshall-page__next-case-pre
 
 .marshall-page--marshall .marshall-page__next-case-project-description {
   margin: 0;
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 20px;
 }
 
