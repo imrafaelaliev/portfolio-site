@@ -6230,14 +6230,17 @@ main {
 .home--hero-2026 {
   --hero-header-top: 32px;
   --hero-header-inset: 32px;
-}
-
-.home--hero-2026 .hero--figma {
   --hero-height: max(400px, 100svh);
   --hero-content-top: 88px;
   --hero-content-bottom: 32px;
+  --hero-content-height: calc(var(--hero-height) - var(--hero-content-top) - var(--hero-content-bottom));
   --hero-content-center: calc(50% + (var(--hero-content-top) - var(--hero-content-bottom)) / 2);
+  /* Keep the two columns together when the viewport is much wider than the slideshow can grow. */
+  --hero-canvas-max-width: clamp(1440px, calc(2 * (var(--hero-content-height) + var(--hero-header-inset) + 8px)), 1920px);
+  --hero-page-inset: max(var(--hero-header-inset), calc((100% - var(--hero-canvas-max-width)) / 2 + var(--hero-header-inset)));
+}
 
+.home--hero-2026 .hero--figma {
   min-height: 400px;
   height: var(--hero-height);
   background: #fff;
@@ -6317,16 +6320,12 @@ main {
 
 .home--hero-2026 .site-chrome :is(.hero__actions, .about-intro__actions) {
   top: var(--hero-header-top);
+  right: var(--hero-page-inset);
   gap: 24px;
-}
-
-.home--hero-2026 .site-chrome .hero__actions {
-  right: var(--hero-header-inset);
 }
 
 .home--hero-2026 .site-chrome .about-intro__actions {
   position: fixed;
-  right: var(--hero-header-inset);
   z-index: 50;
   display: none;
 }
@@ -6358,12 +6357,10 @@ main {
 }
 
 @media (min-width: 768px) {
-  .home--hero-2026 .hero--figma {
-    --hero-content-height: calc(var(--hero-height) - var(--hero-content-top) - var(--hero-content-bottom));
-  }
-
   .home--hero-2026 .hero--figma .hero__canvas {
+    width: min(100%, var(--hero-canvas-max-width));
     min-height: 0;
+    margin-inline: auto;
   }
 
   .home--hero-2026 .hero--figma .hero__signature {
@@ -6392,6 +6389,7 @@ main {
   }
 
   .home--hero-2026 .site-chrome .hero__mini-signature {
+    left: var(--hero-page-inset);
     display: block;
     width: 56px;
     height: 48px;
