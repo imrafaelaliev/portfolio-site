@@ -4939,8 +4939,13 @@ main {
   pointer-events: none;
 }
 
+.hero-intro-playing .site-chrome .hero__actions {
+  visibility: hidden;
+}
+
 .hero-intro-complete .hero--figma .hero__profile,
 .hero-intro-complete .hero--figma .hero__oval,
+.hero-intro-complete .site-chrome .hero__actions,
 .hero-intro-complete .site-chrome .hero__availability,
 .hero-intro-complete .site-chrome .hero__side-nav,
 .hero-intro-complete .site-chrome .hero__menu-toggle {
