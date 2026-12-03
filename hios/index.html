@@ -13,8 +13,7 @@
     <link rel="preload" as="image" href="../assets/images/hios/hios-hero-main-20260413.png?v=20260413-hios-152-2994-1" />
     <link rel="stylesheet" href="../css/style.css?v=20261130-button-hover" />
     <link rel="stylesheet" href="../css/marshall.css?v=20261130-button-hover" />
-    <link rel="stylesheet" href="../css/hios.css?v=20260414-hios-mobile-fixed-buttons-88-1" />
-    <link rel="stylesheet" href="../css/case-redesign.css?v=20261130-button-hover" />
+    <link rel="stylesheet" href="../css/case-redesign.css?v=20261203-case-layout" />
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
       (function(m,e,t,r,i,k,a){
@@ -28,7 +27,7 @@
     </script>
     <!-- /Yandex.Metrika counter -->
   </head>
-  <body class="marshall-page hios-page hios-page--mobile-figma">
+  <body class="marshall-page hios-page">
     <noscript><div><img src="https://mc.yandex.ru/watch/109543635" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <div class="site-chrome case-chrome">
       <a class="case-chrome__back" data-back-to-home href="../index.html" aria-label="Алиев Рафаэль, продуктовый дизайнер. На главную">
@@ -44,13 +43,6 @@
         <a class="hero__button" href="https://t.me/imrafaelaliev" target="_blank" rel="noopener noreferrer"><span class="animated-underline">Написать</span></a>
         <a class="hero__button" href="https://disk.yandex.ru/d/BzEm_BL0T9i5PQ" target="_blank" rel="noopener noreferrer"><span class="animated-underline">CV</span></a>
       </div>
-      <p class="hero__availability">
-        <picture class="hero__availability-dot" aria-hidden="true">
-          <source media="(max-width: 1199px)" srcset="../assets/images/home/hero-redesign/status-dot-mobile.svg" />
-          <img src="../assets/images/home/hero-redesign/status-dot-desktop.svg" alt="" />
-        </picture>
-        Открыт к сотрудничеству
-      </p>
       <nav class="hero__side-nav" id="case-navigation" aria-label="Навигация по сайту">
         <a href="../#about">Обо мне</a>
         <a href="../#projects">Проекты</a>
@@ -60,38 +52,27 @@
     </div>
     <main class="marshall-page__main">
       <article class="marshall-page__content">
-        <aside class="marshall-page__intro" aria-label="Информация о кейсе">
+        <header class="marshall-page__intro">
           <div class="marshall-page__intro-copy">
             <h1 class="marshall-page__title">Дизайн операционной системы HiOS (Tecno и Infinix)</h1>
             <p class="marshall-page__subtitle">
               Провел анализ рынка ОС в РФ и разработал дизайн-концепцию операционной системы с аудиторией 10+ млн. человек
             </p>
           </div>
-          <div class="marshall-page__tags" aria-label="Тип проекта">
-            <span class="marshall-page__tag">B2C</span>
-            <span class="marshall-page__tag">Mobile</span>
-            <span class="marshall-page__tag">Operating system</span>
-          </div>
-          <p class="marshall-page__role">
-            <span class="marshall-page__role-label">Роль</span>
-            <span class="marshall-page__role-dot" aria-hidden="true"></span>
-            <span>UI/UX дизайнер</span>
-          </p>
-        </aside>
-        <section class="marshall-page__hero-block">
-          <div class="marshall-page__hero-preview-wrap">
-            <img
-              class="marshall-page__hero-preview hios-page__hero"
-              src="../assets/images/hios/hios-hero-main-20260413.png?v=20260413-hios-152-2994-1"
-              alt="Главный экран кейса HiOS"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-            />
-          </div>
-        </section>
+        </header>
+        <figure class="marshall-page__figure">
+          <img
+            src="../assets/images/hios/hios-hero-main-20260413.png?v=20260413-hios-152-2994-1"
+            width="1992"
+            height="1200"
+            alt="Главный экран кейса HiOS"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
 
-        <section class="marshall-page__section hios-page__section--gallery">
+        <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Контекст задачи</h2>
           <p class="marshall-page__text">
             Transsion Holdings — производитель смартфонов Tecno и Infinix. Компания инициировала разработку кастомного дизайна ОС HiOS для рынка РФ с акцентом
@@ -100,14 +81,16 @@
         </section>
 
         <img
-          class="marshall-page__shot marshall-page__shot--hero hios-page__context-shot"
+          class="marshall-page__shot"
           src="../assets/images/hios/hios-context-task-20260413.png?v=20260413-hios-152-2994-1"
+          width="1992"
+          height="1200"
           alt="Контекст задачи проекта HiOS"
           loading="lazy"
           decoding="async"
         />
 
-        <section class="marshall-page__section hios-page__section--gallery">
+        <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Проблемы</h2>
           <ul class="marshall-page__list">
             <li>Жесткая конкуренция среди китайских брендов (доля в РФ &gt;70%);</li>
@@ -140,10 +123,10 @@
           </ul>
         </section>
 
-        <section class="marshall-page__section hios-page__insights">
-          <div class="hios-page__insights-copy">
+        <section class="marshall-page__section">
+          <div class="marshall-page__section">
             <h2 class="marshall-page__section-title">Инсайты исследований ОС, приложений и культур</h2>
-            <div class="hios-page__label-list">
+            <div class="marshall-page__text-flow">
               <p class="marshall-page__text">Для анализа я выбрал 10 популярных в РФ операционных систем и оболочек: iOS, HyperOS, OneUI, OxygenOS, ColorOS, MagicOS, FunTouchOS, HarmonyOS, Pixel UI, Nothing OS. Затем собрал аналитическую базу на 90 слайдов и вывел ключевые выводы:</p>
               <ol class="marshall-page__ordered-list">
                 <li>Кастомизация ОС — базовая функция;</li>
@@ -155,7 +138,7 @@
               </ol>
             </div>
             <p class="marshall-page__text">Я инициировал расширение исследования: дополнительно проанализировал мобильные приложения и различия между российским и китайским дизайном — это помогло глубже понять поведение пользователей.</p>
-            <div class="hios-page__label-list">
+            <div class="marshall-page__text-flow">
               <p class="marshall-page__text">Российские интерфейсы часто используют:</p>
               <ul class="marshall-page__list">
                 <li>Минималистичные элементы;</li>
@@ -164,7 +147,7 @@
                 <li>Аккуратные 3D-элементы.</li>
               </ul>
             </div>
-            <div class="hios-page__label-list">
+            <div class="marshall-page__text-flow">
               <p class="marshall-page__text">Отличия:</p>
               <ul class="marshall-page__list">
                 <li>Китай — яркие цвета, высокая плотность интерфейса, активный 3D и декор;</li>
@@ -173,7 +156,7 @@
             </div>
           </div>
           <a
-            class="marshall-page__research-link hios-page__research-link"
+            class="marshall-page__research-link"
             href="https://buildin.ai/rafaelaliev/7ca25864-0f62-4a37-aa2c-707097a755bb"
             target="_blank"
             rel="noopener noreferrer"
@@ -193,14 +176,16 @@
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Концепция «Индустриальная революция»</h2>
           <img
-            class="marshall-page__shot hios-page__shot--design-374 hios-page__industrial-main"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-concept-industrial-main-20260413.png?v=20260413-hios-152-2994-1"
+            width="1920"
+            height="1080"
             alt="Концепция Индустриальная революция"
             loading="lazy"
             decoding="async"
           />
           <p class="marshall-page__text">Интерфейс с акцентом на структуру, сетку и читаемость. Минимум визуального шума, максимум ясности.</p>
-          <div class="hios-page__label-list">
+          <div class="marshall-page__text-flow">
             <p class="marshall-page__text">Она вдохновлена:</p>
             <ul class="marshall-page__list">
               <li>Российской инженерной школой;</li>
@@ -208,7 +193,7 @@
               <li>Эстетикой технологических систем.</li>
             </ul>
           </div>
-          <div class="hios-page__label-list">
+          <div class="marshall-page__text-flow">
             <p class="marshall-page__text">Основная идея — создать интерфейс, который отражает:</p>
             <ul class="marshall-page__list">
               <li>Точность;</li>
@@ -216,7 +201,7 @@
               <li>Инженерную эстетику.</li>
             </ul>
           </div>
-          <div class="hios-page__label-list">
+          <div class="marshall-page__text-flow">
             <p class="marshall-page__text">Визуальные принципы концепта:</p>
             <ul class="marshall-page__list">
               <li>Интерфейс должен быть простым и понятным;</li>
@@ -225,36 +210,46 @@
             </ul>
           </div>
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__industrial-shot-1"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-industrial-screen-1-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Индустриальная революция 1"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-332 hios-page__industrial-shot-2"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-industrial-screen-2-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1328"
             alt="Экран концепции Индустриальная революция 2"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot hios-page__shot--design-374 hios-page__industrial-shot-3"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-industrial-phone-20260413.png?v=20260413-hios-152-2994-1"
+            width="4096"
+            height="2304"
             alt="Смартфон с концепцией Индустриальная революция"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__industrial-shot-4"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-industrial-screen-3-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Индустриальная революция 3"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__industrial-shot-5"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-industrial-screen-4-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Индустриальная революция 4"
             loading="lazy"
             decoding="async"
@@ -264,14 +259,16 @@
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Концепция «Техническая эстетика»</h2>
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__tech-shot-1"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-main-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Концепция Техническая эстетика"
             loading="lazy"
             decoding="async"
           />
           <p class="marshall-page__text">Для второй итерации нужно было усилить культурную составляющую. Я выбрал более выразительный визуальный язык с акцентом на графику и ретро-стиль. Новая версия получила название «Техническая эстетика». Она вдохновлена русским промышленным дизайном и одноименным журналом, выходившим с 1964 по 1992 года.</p>
-          <div class="hios-page__label-list">
+          <div class="marshall-page__text-flow">
             <p class="marshall-page__text">Визуальный стиль сочетает:</p>
             <ul class="marshall-page__list">
               <li>Индустриальные формы;</li>
@@ -280,57 +277,73 @@
             </ul>
           </div>
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__tech-shot-2"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-1-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Техническая эстетика 1"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-332 hios-page__tech-shot-3"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-2-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1328"
             alt="Экран концепции Техническая эстетика 2"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__tech-shot-4"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-3-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Техническая эстетика 3"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-332 hios-page__tech-shot-5"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-4-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1328"
             alt="Экран концепции Техническая эстетика 4"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__tech-shot-6"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-5-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Техническая эстетика 5"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot marshall-page__shot--design-400 hios-page__tech-shot-7"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-screen-6-20260413.png?v=20260413-hios-152-2994-1"
+            width="2720"
+            height="1600"
             alt="Экран концепции Техническая эстетика 6"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot hios-page__shot--design-382 hios-page__tech-shot-8"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-phone-2-20260413.png?v=20260413-hios-152-2994-1"
+            width="1920"
+            height="1080"
             alt="Смартфон с концепцией Техническая эстетика 1"
             loading="lazy"
             decoding="async"
           />
           <img
-            class="marshall-page__shot hios-page__shot--design-382 hios-page__tech-shot-9"
+            class="marshall-page__shot"
             src="../assets/images/hios/hios-tech-phone-5-20260413.png?v=20260413-hios-152-2994-1"
+            width="4096"
+            height="2304"
             alt="Смартфон с концепцией Техническая эстетика 2"
             loading="lazy"
             decoding="async"
@@ -340,7 +353,7 @@
         <section class="marshall-page__section">
           <h2 class="marshall-page__section-title">Результат</h2>
           <p class="marshall-page__text">Сформированный визуальный язык системы, который можно масштабировать на разные сценарии и экраны.</p>
-          <div class="hios-page__label-list">
+          <div class="marshall-page__text-flow">
             <p class="marshall-page__text">Мы ожидаем увеличение метрик:</p>
             <ul class="marshall-page__list">
               <li>Увеличение доли активаций до 80%;</li>
@@ -361,35 +374,25 @@
           <a
             class="marshall-page__next-case-link"
             data-case-link
-            href="../lori/"
+            data-preview-case="lori"
+            href="../lori/index.html"
             aria-label="Открыть следующий кейс: Мобильное приложение для трекинга калорий"
           >
             <div class="marshall-page__next-case-preview-wrap">
               <img
                 class="marshall-page__next-case-preview"
                 src="../assets/images/lori/lori-hero-152-3220.png?v=20260610-lori-figma-1523220-1"
-                alt="Следующий кейс: Мобильное приложение для трекинга калорий"
+                data-design-src="../assets/images/lori/lori-hero-152-3220.png?v=20260610-lori-figma-1523220-1"
+                alt=""
                 loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="marshall-page__next-case-bottom">
-              <div class="marshall-page__next-case-main">
-                <div class="marshall-page__next-case-copy">
-                  <p class="marshall-page__next-case-project-title">Мобильное приложение для трекинга калорий ↳</p>
-                  <p class="marshall-page__next-case-project-description">Разработал механику удержания в приложении для трекинга питания через привычки и эмоциональную вовлеченность</p>
-                </div>
-                <p class="marshall-page__next-case-role">
-                  <span class="marshall-page__next-case-role-label">Роль</span>
-                  <span class="marshall-page__next-case-role-dot" aria-hidden="true"></span>
-                  <span class="marshall-page__next-case-role-text">Продуктовый дизайнер</span>
-                </p>
-              </div>
-              <div class="marshall-page__next-case-tags" aria-label="Тип проекта">
-                <span class="marshall-page__next-case-tag">B2C</span>
-                <span class="marshall-page__next-case-tag">Mobile</span>
-                <span class="marshall-page__next-case-tag">Medtech</span>
-              </div>
+              <p class="marshall-page__next-case-project-title" data-design-title="Мобильное приложение для трекинга калорий">Мобильное приложение для трекинга калорий</p>
+              <p class="marshall-page__next-case-project-description">
+                Разработал механику удержания в приложении для трекинга питания через привычки и эмоциональную вовлеченность
+              </p>
             </div>
           </a>
         </section>
