@@ -1,0 +1,578 @@
+@font-face {
+  font-family: "SB Sans Display";
+  src: url("../assets/fonts/sber-health/SBSansDisplay-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SB Sans Display";
+  src: url("../assets/fonts/sber-health/SBSansDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --screen-background: #080b0a;
+  --card-background: rgb(42 45 44 / 60%);
+  --text-secondary: rgb(255 255 255 / 60%);
+  --glass-background: rgb(105 109 109 / 24%);
+  --status-positive: #33c69f;
+  font-family: "SB Sans Display", system-ui, sans-serif;
+  font-weight: 500;
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: #020302;
+}
+
+.sound-replay {
+  position: fixed;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 2;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  background: #10211e;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.recording-stage {
+  --sber-green: 33 160 56;
+  --sber-spring: 160 231 32;
+  --sber-solar: 250 237 0;
+  --sber-arctic: 66 227 180;
+  --sber-blue: 0 135 205;
+  --phone-pull-scale: 0.9;
+  --recording-ripple-width: 42.75%;
+  --recording-ripple-start-scale: 0.22;
+  --recording-ripple-end-scale: 3;
+  --recording-ripple-duration: 2050ms;
+  --recording-ripple-easing: cubic-bezier(0.26, 0.6, 0.45, 1);
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 100vh * 16 / 9);
+  width: min(100vw, 100dvh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 57% 47% at 23% 12%, rgb(40 120 93 / 34%), transparent 78%),
+    radial-gradient(ellipse 54% 60% at 86% 43%, rgb(22 68 58 / 49%), transparent 79%),
+    linear-gradient(155deg, #070b09, #050807 44%, #020302);
+}
+
+.recording-stage::before,
+.recording-stage::after {
+  --ripple-crest: 179 239 211;
+  --ripple-water: 82 171 144;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--recording-ripple-width);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    radial-gradient(circle closest-side,
+      transparent 74%, rgb(2 8 9 / 54%) 81%, rgb(2 12 13 / 45%) 85%,
+      rgb(var(--ripple-water) / 13%) 89%, rgb(var(--ripple-crest) / 44%) 92%,
+      rgb(var(--ripple-crest) / 24%) 94%, transparent 100%),
+    conic-gradient(from 25deg,
+      transparent 0%, rgb(var(--ripple-water) / 12%) 17%, transparent 40%,
+      rgb(var(--ripple-water) / 16%) 66%, rgb(var(--ripple-crest) / 17%) 80%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, transparent 74%, #000 85% 94%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.recording-stage::after {
+  --recording-ripple-end-scale: 1.7;
+  --ripple-crest: 164 194 218;
+  --ripple-water: 81 127 149;
+}
+
+.recording-celebration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 49% 72% at -3% 74%, #086752, transparent 92%),
+    linear-gradient(145deg, #071a18, #061714 67%, #06100f);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.recording-celebration::before,
+.recording-celebration::after {
+  position: absolute;
+  inset: -30%;
+  content: "";
+}
+
+.recording-celebration::before {
+  z-index: 1;
+  background: radial-gradient(ellipse 130% 92% at 122% 94%,
+    transparent 76%, rgb(4 113 90 / 32%) 80%, rgb(2 159 131 / 62%) 86%,
+    rgb(0 202 182 / 95%) 90%, #02d0bd 91.5%, rgb(2 169 151 / 81%) 94%,
+    rgb(2 100 89 / 39%) 97%, transparent 101%);
+  mask-image: linear-gradient(144deg, #000 44%, rgb(0 0 0 / 80%) 58%, transparent 78%);
+}
+
+.recording-celebration::after {
+  background:
+    radial-gradient(ellipse 122% 113% at 122% 91%,
+      transparent 83%, rgb(0 125 109 / 34%) 87%, rgb(0 169 151 / 80%) 91%,
+      rgb(4 140 125 / 52%) 93%, transparent 98%),
+    radial-gradient(ellipse 131% 96% at 131% 106%,
+      transparent 77%, rgb(2 104 80 / 39%) 84%, rgb(0 163 136 / 73%) 91%,
+      rgb(0 123 101 / 56%) 94%, transparent 99%);
+  mask-image: linear-gradient(154deg, #000 43%, rgb(0 0 0 / 65%) 62%, transparent 83%);
+}
+
+:is(.recording-wave-active, .recording-celebrating) .recording-celebration {
+  opacity: 1;
+}
+
+.iphone-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  isolation: isolate;
+  padding: 11px;
+  border-radius: 62px;
+  background: linear-gradient(150deg, #6a726f 0%, #262c2a 11%, #111413 27%, #444b48 55%, #101311 86%, #5b6560 100%);
+  box-shadow: 0 25px 65px rgb(0 0 0 / 54%), 0 4px 14px rgb(0 0 0 / 45%);
+  translate: -50% -50%;
+  scale: var(--phone-scale, 0.72);
+}
+
+.iphone-frame::before {
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 60px;
+  background: #070908;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%), inset 0 0 0 4px #101211;
+  content: "";
+}
+
+.iphone-buttons,
+.iphone-buttons::before,
+.iphone-buttons::after,
+.iphone-frame::after {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #202724, #59645e 58%, #303734);
+  pointer-events: none;
+}
+
+.iphone-buttons {
+  top: 137px;
+  left: -3px;
+  height: 29px;
+}
+
+.iphone-buttons::before,
+.iphone-buttons::after {
+  left: 0;
+  height: 53px;
+  content: "";
+}
+
+.iphone-buttons::before { top: 67px; }
+.iphone-buttons::after { top: 132px; }
+
+.iphone-frame::after {
+  top: 220px;
+  right: -3px;
+  height: 78px;
+  content: "";
+}
+
+.iphone-island {
+  position: absolute;
+  top: 21px;
+  left: 50%;
+  z-index: 2;
+  width: 120px;
+  height: 33px;
+  border-radius: 999px;
+  background: #020303;
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 9%);
+  translate: -50%;
+  pointer-events: none;
+}
+
+.iphone-island::after {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 39%, #27364d, #131c28 34%, #070910 63%, #050606 71%);
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recording-wave-active .recording-celebration {
+    --mask-start: calc(var(--recording-ripple-width) * var(--recording-ripple-start-scale));
+    --mask-end: calc(var(--recording-ripple-width) * var(--recording-ripple-end-scale));
+    mask-image: radial-gradient(circle closest-side, #000 91%, transparent 100%);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    animation: recording-background-reveal var(--recording-ripple-duration)
+      var(--recording-wave-launch) var(--recording-ripple-easing) both;
+  }
+
+  :is(.recording-wave-active, .recording-celebrating) .recording-celebration::before {
+    animation: celebration-wave 6.4s ease-in-out infinite alternate;
+  }
+
+  :is(.recording-wave-active, .recording-celebrating) .recording-celebration::after {
+    animation: celebration-wave 8.2s -3s ease-in-out infinite alternate-reverse;
+  }
+
+  .recording-wave-active .iphone-frame {
+    animation:
+      phone-pull var(--recording-wave-launch) ease-in-out both,
+      phone-return 780ms var(--recording-wave-launch) ease-out forwards;
+  }
+
+  .recording-wave-active::before {
+    animation: recording-ripple var(--recording-ripple-duration) var(--recording-wave-launch)
+      var(--recording-ripple-easing) both;
+  }
+
+  .recording-wave-active::after {
+    animation: recording-ripple 2230ms calc(var(--recording-wave-launch) + 230ms)
+      var(--recording-ripple-easing) both;
+  }
+}
+
+.recording-wave-active::after {
+  filter: brightness(0.7);
+}
+
+@keyframes phone-pull {
+  to {
+    scale: calc(var(--phone-scale, 0.72) * var(--phone-pull-scale));
+  }
+}
+
+@keyframes phone-return {
+  from {
+    scale: calc(var(--phone-scale, 0.72) * var(--phone-pull-scale));
+  }
+
+  to {
+    scale: var(--phone-scale, 0.72);
+  }
+}
+
+@keyframes recording-ripple {
+  from {
+    opacity: 0;
+    scale: var(--recording-ripple-start-scale);
+  }
+
+  24% { opacity: 1; }
+
+  to {
+    opacity: 0;
+    scale: var(--recording-ripple-end-scale);
+  }
+}
+
+@keyframes recording-background-reveal {
+  from { mask-size: var(--mask-start) calc(var(--mask-start) * 16 / 9); }
+  to { mask-size: var(--mask-end) calc(var(--mask-end) * 16 / 9); }
+}
+
+@keyframes celebration-wave {
+  from {
+    transform: translate(-2%, -1.5%) rotate(-3deg);
+  }
+
+  to {
+    transform: translate(2.5%, 2%) rotate(3deg);
+  }
+}
+
+h1, h2, p, ul {
+  margin: 0;
+}
+
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+}
+
+.goal-stage {
+  position: relative;
+  isolation: isolate;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  border-radius: 51px;
+  background: var(--screen-background);
+}
+
+.goal-screen {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--screen-background);
+  scrollbar-width: none;
+}
+
+.goal-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.goal-screen::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 24px;
+  background: linear-gradient(transparent, var(--screen-background) 10px);
+  pointer-events: none;
+  content: "";
+}
+
+.goal-hero {
+  overflow: hidden;
+  border-radius: 56px;
+  background: linear-gradient(to top,
+    #ddf6e2,
+    #b9edc4 10px,
+    #88e09c 20px,
+    #60d27d 30px,
+    #40c464 40px,
+    #1da648 60px,
+    #12963c 70px,
+    #057129 90px,
+    #05501e 110px,
+    #06411a 120px,
+    #072913 140px,
+    #08180d 160px,
+    #090c0a 190px,
+    var(--screen-background) 210px
+  ) var(--screen-background);
+}
+
+.status-bar {
+  width: 100%;
+  height: 62px;
+}
+
+.goal-toolbar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  height: 56px;
+  align-items: center;
+  padding-inline: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+
+.glass-button {
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-background);
+  box-shadow:
+    inset 0.5px 0.5px 0 rgb(255 255 255 / 34%),
+    inset -0.5px -0.5px 0 rgb(255 255 255 / 18%);
+  color: inherit;
+  font: inherit;
+  opacity: 1;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.back-icon {
+  transform: translateX(-1.25px);
+}
+
+.goal-summary {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 20px 0;
+  text-align: center;
+}
+
+.goal-summary-icon {
+  /* Keep the title below the icon even when the wave captures the screen without it. */
+  width: 64px;
+  height: 64px;
+}
+
+.goal-summary-icon img {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.goal-summary h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.3px;
+}
+
+.goal-progress {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 20px 68px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+
+.goal-progress-track {
+  width: min(230px, 100%);
+  height: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 16%);
+  overflow: hidden;
+}
+
+.goal-progress-fill {
+  width: 70%;
+  height: 100%;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 1.33px 0 5.33px rgb(255 255 255 / 32%);
+}
+
+.goal-content {
+  display: grid;
+  gap: 40px;
+  padding: 32px 20px 32px;
+}
+
+.next-goal,
+.goal-step {
+  border-radius: 32px;
+  background: var(--card-background);
+}
+
+.next-goal {
+  padding: 20px;
+}
+
+.next-goal h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+}
+
+.next-goal p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.add-goal {
+  height: 48px;
+  margin-top: 16px;
+  padding-inline: 24px;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.goal-steps h2 {
+  display: flex;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+}
+
+.goal-steps h2 span {
+  opacity: 0.4;
+}
+
+.goal-steps ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.goal-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.step-icon,
+.step-copy {
+  opacity: 0.5;
+}
+
+.step-copy p:first-child {
+  font-size: 16px;
+  line-height: 22px;
+  text-decoration: line-through;
+  text-decoration-skip-ink: none;
+}
+
+.step-copy p + p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.step-check {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--status-positive);
+}
+
+.step-check img {
+  transform: scale(0.9722);
+}

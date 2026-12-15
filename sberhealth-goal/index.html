@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0a">
+  <title>Цель завершена · Моё здоровье</title>
+  <link rel="stylesheet" href="./styles.css?v=21">
+  <link rel="stylesheet" href="./reward.css?v=16">
+  <script type="module" src="./intro.js?v=28"></script>
+</head>
+<body>
+  <button class="sound-replay" type="button" hidden>Повторить со звуком</button>
+  <div class="recording-stage">
+    <div class="recording-celebration" aria-hidden="true"></div>
+    <div class="iphone-frame">
+      <div class="iphone-buttons" aria-hidden="true"></div>
+      <div class="iphone-island" aria-hidden="true"></div>
+      <div class="goal-stage">
+        <main class="goal-screen">
+          <header class="goal-hero">
+            <img class="status-bar" src="./assets/status-bar.svg" width="393" height="62" alt="">
+            <div class="goal-toolbar">
+              <button class="glass-button icon-button" type="button" aria-label="Назад" disabled>
+                <img class="back-icon" src="./assets/back.svg" width="11" height="19" alt="">
+              </button>
+              <p>Цель</p>
+            </div>
+            <div class="goal-summary">
+              <div class="goal-summary-icon">
+                <img src="./assets/walk-hero.svg?v=2" width="64" height="64" alt="" data-wave-source data-dw-skip>
+              </div>
+              <h1 tabindex="-1">Увеличить физическую активность</h1>
+            </div>
+            <div class="goal-progress">
+              <div class="goal-progress-track" role="progressbar" aria-label="Прогресс цели" aria-valuenow="70">
+                <div class="goal-progress-fill"></div>
+              </div>
+              <p class="goal-progress-status">Прогресс · 70%</p>
+            </div>
+          </header>
+
+          <div class="goal-content">
+            <section class="next-goal" aria-labelledby="next-goal-title">
+              <h2 id="next-goal-title">Что дальше</h2>
+              <p>Вы выполнили шаги цели. Можно добавить новую цель.</p>
+              <button class="glass-button add-goal" type="button" disabled>Добавить цель</button>
+            </section>
+
+            <section class="goal-steps" aria-labelledby="goal-steps-title">
+              <h2 id="goal-steps-title">Шаги <span>6</span></h2>
+              <ul>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Сделать базой 6000–7000 шагов в день</p>
+                    <p>Увеличить активность</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Установить цель 8000 шагов в день</p>
+                    <p>Интегрировать ежедневные прогулки</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Включить утренние пробежки</p>
+                    <p>Регулярно повышать интенсивность</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Принять участие в спортивных мероприятиях</p>
+                    <p>Стремиться к социальной активности</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Заниматься растяжкой три раза в неделю</p>
+                    <p>Улучшить гибкость и предотвратить травмы</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+                <li class="goal-step">
+                  <img class="step-icon" src="./assets/walk-step.svg" width="32" height="32" alt="">
+                  <div class="step-copy">
+                    <p>Следить за прогрессом с помощью приложения</p>
+                    <p>Мотивировать себя с помощью статистики</p>
+                  </div>
+                  <span class="step-check" role="img" aria-label="Выполнено"><img src="./assets/check.svg" width="24" height="24" alt=""></span>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </main>
+
+        <img class="reward-background" src="./assets/reward/background.svg" width="393" height="852" alt="" hidden>
+        <main class="reward-screen" aria-labelledby="reward-title" data-dw-skip hidden>
+          <div class="reward-sparks" aria-hidden="true"></div>
+
+          <h1 id="reward-title" class="reward-title" tabindex="-1">Цель<br>достигнута</h1>
+          <div class="reward-medal">
+            <div class="medal-faces" aria-hidden="true">
+              <img src="./assets/reward/medal.png" width="393" height="393" alt="" draggable="false">
+              <img src="./assets/reward/medal-back.png" width="393" height="393" alt="" draggable="false">
+            </div>
+            <canvas class="medal-canvas" aria-hidden="true"></canvas>
+            <button class="medal-control" type="button" aria-label="Повернуть медаль"
+              aria-description="Проведите по медали влево или вправо. На клавиатуре используйте стрелки влево и вправо."></button>
+          </div>
+          <p class="reward-caption">Поздравляем! Вы успешно завершили цель по увеличению физической активности</p>
+
+          <img class="status-bar reward-status" src="./assets/status-bar.svg" width="393" height="62" alt="">
+          <div class="reward-toolbar">
+            <button class="glass-button reward-share" type="button" disabled>
+              Поделиться
+              <img src="./assets/reward/share.svg" width="24" height="24" alt="">
+            </button>
+            <button class="glass-button reward-close" type="button" aria-label="Закрыть" data-dismiss-reward>
+              <img src="./assets/reward/close.svg" width="16" height="16" alt="">
+            </button>
+          </div>
+
+          <div class="reward-footer">
+            <button class="reward-action" type="button" data-dismiss-reward>Хорошо</button>
+            <div class="reward-home" aria-hidden="true"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

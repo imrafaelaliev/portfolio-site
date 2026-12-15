@@ -1,0 +1,312 @@
+.reward-screen {
+  --reward-content-delay: 0s;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+}
+
+.reward-background,
+.reward-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.reward-background {
+  background: #020302;
+  object-fit: cover;
+  object-position: top;
+}
+
+.reward-background[hidden] {
+  display: none;
+}
+
+.reward-spark {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.reward-title,
+.reward-caption {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.reward-title {
+  top: 24.1784%;
+  width: min(333px, calc(100% - 40px));
+  background: linear-gradient(#f0f0f0, rgb(240 240 240 / 40%) 93.75%);
+  background-clip: text;
+  color: transparent;
+  translate: 0 4px;
+  font-size: clamp(28px, 5.6338cqh, 48px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.7px;
+}
+
+.reward-medal {
+  position: absolute;
+  top: calc(50% + 0.5px);
+  left: 50%;
+  width: min(100%, 46.1268cqh);
+  aspect-ratio: 1;
+  perspective: 1200px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.medal-faces,
+.medal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.medal-faces {
+  transform: var(--medal-orientation, none);
+  transform-style: preserve-3d;
+}
+
+.medal-faces img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  user-select: none;
+}
+
+.medal-faces img:last-child {
+  transform: rotateY(180deg);
+}
+
+.medal-canvas,
+.medal-rendered .medal-faces {
+  visibility: hidden;
+}
+
+.medal-rendered .medal-canvas {
+  visibility: visible;
+}
+
+.medal-control {
+  position: absolute;
+  inset: 17% 22%;
+  padding: 0;
+  border: 0;
+  border-radius: 24%;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.medal-control.medal-dragging {
+  cursor: grabbing;
+}
+
+.medal-control:focus-visible {
+  outline: 2px solid #88dfb4;
+  outline-offset: 4px;
+}
+
+.reward-caption {
+  top: 69.1315%;
+  width: min(313px, calc(100% - 48px));
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.reward-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.reward-toolbar {
+  position: absolute;
+  top: 70px;
+  inset-inline: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.reward-share,
+.reward-close {
+  height: 48px;
+}
+
+.reward-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 24px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.reward-close {
+  width: 48px;
+}
+
+.reward-footer {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.reward-action {
+  height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  color: #000;
+  font: inherit;
+  font-size: 17px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+}
+
+.reward-close,
+.reward-action {
+  cursor: pointer;
+}
+
+.reward-close:focus-visible,
+.reward-action:focus-visible {
+  outline: 2px solid #88dfb4;
+  outline-offset: 3px;
+}
+
+.reward-home {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  height: 34px;
+  padding-bottom: 8px;
+}
+
+.reward-home::after {
+  width: 144px;
+  height: 5px;
+  border-radius: 999px;
+  background: #fff;
+  translate: 0.5px;
+  content: "";
+}
+
+@container (max-height: 620px) {
+  .reward-caption {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .reward-action {
+    height: 48px;
+  }
+
+  .reward-home {
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .goal-source-leaving {
+    animation: goal-source-fade calc(var(--recording-wave-launch) + 160ms) ease-in-out both;
+  }
+
+  .reward-entering .reward-status,
+  .reward-entering .reward-toolbar {
+    animation: reward-fade calc(280ms * var(--intro-time-scale)) calc(410ms * var(--intro-time-scale) + var(--reward-content-delay)) ease-out both;
+  }
+
+  .reward-entering .reward-sparks {
+    animation: reward-fade calc(440ms * var(--intro-time-scale)) calc(180ms * var(--intro-time-scale) + var(--reward-content-delay)) ease-out both;
+  }
+
+  .reward-entering .reward-title {
+    animation: reward-rise calc(360ms * var(--intro-time-scale)) calc(340ms * var(--intro-time-scale) + var(--reward-content-delay)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reward-entering .reward-medal {
+    --medal-flight: var(--medal-flight-duration, 360ms);
+    --medal-landing-transform: translateY(-4px) scale(1.02) rotate(1.2deg);
+    animation:
+      reward-medal-in var(--medal-flight) both,
+      reward-medal-settle calc(var(--medal-flight) / 4) var(--medal-flight) ease-out forwards;
+  }
+
+  .reward-entering .reward-caption {
+    animation: reward-rise calc(350ms * var(--intro-time-scale)) calc(410ms * var(--intro-time-scale) + var(--reward-content-delay)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reward-entering .reward-footer {
+    animation: reward-rise calc(350ms * var(--intro-time-scale)) calc(470ms * var(--intro-time-scale) + var(--reward-content-delay)) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes goal-source-fade {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes reward-fade {
+  from { opacity: 0; }
+}
+
+@keyframes reward-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes reward-medal-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--medal-start-x), var(--medal-start-y)) scale(0.24) rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.22, 0.65, 0.36, 1);
+  }
+
+  27.5% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: var(--medal-landing-transform);
+  }
+}
+
+@keyframes reward-medal-settle {
+  from {
+    transform: var(--medal-landing-transform);
+  }
+
+  to {
+    transform: none;
+  }
+}
