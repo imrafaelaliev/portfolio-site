@@ -195,6 +195,12 @@
   line-height: 20px;
 }
 
+@media (hover: hover) {
+  .consultations-teaser__more:hover {
+    background-color: #262626;
+  }
+}
+
 .consultation-page {
   --consultation-button-fill: transparent;
   min-height: 100svh;
@@ -497,6 +503,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .consultations-teaser__more,
   .cortisol-toggle__thumb,
   .consultations-teaser__photo img {
     transition: none;
